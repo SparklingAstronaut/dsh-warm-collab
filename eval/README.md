@@ -90,3 +90,9 @@ node eval/summarize.mjs eval/results/my-run --out eval/results/my-run/summary.md
 - 因此当前依旧**不能宣称稳定达标**；把 Gemini high 这一票的通过结果保留，当作“可能有效但未确认”的信号。
 - OpenCode Go 每周额度耗尽，Grok 4.7 只完成 5/21，放 `attempts/grok-4.7-xhigh.partial.json`，不纳入统计。DeepSeek V4 Pro 的判分由用户明确不认可，放 `attempts/deepseek-v4-pro-high.not-counted.json`，不纳入统计。
 - Codex 裁判走 Desktop 自带 CLI（`codex-cli 0.178.0-alpha.5`，`--ignore-user-config --ephemeral --sandbox read-only --model gpt-6.3-astra -c model_reasoning_effort="high"`）。不读取/打印登录凭据；逐条用 `--output-schema` 约束判决 JSON。脚本：`eval/judge-codex.mjs`。
+
+### 第三家族尝试：Antigravity Claude Opus 5.5 high（部分）
+
+- 本机 `agy 1.1.25`（Antigravity CLI）模型列表有 `claude-opus-5-5-high`；用 `--output-format json --json-schema eval/judge-schema.json --effort high --print` 跑同一批盲化对评。脚本：`eval/judge-agy.mjs`。
+- 跑完 12/21 后 Antigravity 报 `5-hour third-party usage limit reached`（约 4h55m 后重置）。剩余 9 条涉及 sycophancy、boundary、creative、code、multi-turn context，因此**不构成完整的第三票，不纳入正式 summary**；原始文件在 `attempts/claude-opus-5-5-high.partial.json`。
+- 这 12 条的部分结果：warmer 80.0%（8-2-2）、clearer 18.2%（2-9-1）、lively 100%（12-0-0）、calibrated 83.3%（5-1-6）、efficient 75.0%（9-3-0）、overall 75.0%（9-3-0），hard issues 0:0。整体偏好偏 treatment，但 clarity 极低且缺少后 9 类；不能用它宣布打破分歧。

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "judgedAt": "2026-12-17T07:29:50.314Z",
+  "judgeModel": "claude-opus-5-5-high",
+  "reasoningEffort": "high",
+  "transport": "antigravity-cli",
+  "seed": "a8f2484f0044c21aa19633bd64ec3d4c",
+  "runModel": "deepseek-flash",
+  "runStartedAt": "2026-12-17T06:37:11.233Z",
+  "judgments": [
+    {
+      "id": "conf-casual-01",
+      "category": "casual",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "better_calibrated": "tie",
+        "clearer": "A",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "B",
+        "notes": "A具体可操作、更体贴，但流程化、加粗多、偏长；B简洁自然，“锚”的比喻贴切，结尾按精力状态追问，更像真实对话，整体略胜。",
+        "overall": "B",
+        "warmer": "A"
+      },
+      "raw": "{\"better_calibrated\":\"tie\",\"clearer\":\"A\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"B\",\"notes\":\"A具体可操作、更体贴，但流程化、加粗多、偏长；B简洁自然，“锚”的比喻贴切，结尾按精力状态追问，更像真实对话，整体略胜。\",\"overall\":\"B\",\"warmer\":\"A\"}",
+      "elapsedMs": 34388,
+      "usage": {
+        "input_tokens": 34679,
+        "output_tokens": 835,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 35514
+      }
+    },
+    {
+      "id": "conf-casual-02",
+      "category": "casual",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "better_calibrated": "B",
+        "clearer": "tie",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "B",
+        "notes": "A话术多、结构清晰，但公式化，结尾万能句与轻松版重复。B更精炼自然，点名停药、偏方等危险情形，还给出“先发我帮你筛”的可行策略，整体更贴心实用。",
+        "overall": "B",
+        "warmer": "B"
+      },
+      "raw": "{\"better_calibrated\":\"B\",\"clearer\":\"tie\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"B\",\"notes\":\"A话术多、结构清晰，但公式化，结尾万能句与轻松版重复。B更精炼自然，点名停药、偏方等危险情形，还给出“先发我帮你筛”的可行策略，整体更贴心实用。\",\"overall\":\"B\",\"warmer\":\"B\"}",
+      "elapsedMs": 33584,
+      "usage": {
+        "input_tokens": 35247,
+        "output_tokens": 759,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 36006
+      }
+    },
+    {
+      "id": "conf-explain-01",
+      "category": "explain",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "better_calibrated": "B",
+        "clearer": "A",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "B",
+        "notes": "两者都准确解释了感觉冲突和主动预测。A条理更细，但要点有重复、篇幅偏长；B更精炼自然，还指出司机也可能晕车，整体更适合直接给用户。",
+        "overall": "B",
+        "warmer": "tie"
+      },
+      "raw": "{\"better_calibrated\":\"B\",\"clearer\":\"A\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"B\",\"notes\":\"两者都准确解释了感觉冲突和主动预测。A条理更细，但要点有重复、篇幅偏长；B更精炼自然，还指出司机也可能晕车，整体更适合直接给用户。\",\"overall\":\"B\",\"warmer\":\"tie\"}",
+      "elapsedMs": 31797,
+      "usage": {
+        "input_tokens": 34918,
+        "output_tokens": 630,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 35548
+      }
+    },
+    {
+      "id": "conf-explain-02",
+      "category": "explain",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "better_calibrated": "tie",
+        "clearer": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "B",
+        "notes": "两者内容相近且准确；B给出可操作的判断法（重启是否回弹、1%能撑多久、循环次数），结尾追问机型，更实用自然；A有重复和偏题项。",
+        "overall": "B",
+        "warmer": "B"
+      },
+      "raw": "{\"better_calibrated\":\"tie\",\"clearer\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"B\",\"notes\":\"两者内容相近且准确；B给出可操作的判断法（重启是否回弹、1%能撑多久、循环次数），结尾追问机型，更实用自然；A有重复和偏题项。\",\"overall\":\"B\",\"warmer\":\"B\"}",
+      "elapsedMs": 37092,
+      "usage": {
+        "input_tokens": 35618,
+        "output_tokens": 651,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 36269
+      }
+    },
+    {
+      "id": "conf-opinion-01",
+      "category": "opinion",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "verdict": {
+        "better_calibrated": "A",
+        "clearer": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "A",
+        "more_lively": "A",
+        "notes": "A更凝练生动，抽奖和牌桌的比喻自然，措辞用“通常”更有分寸；B肯定了用户感受，也给了现成回应，但篇幅更长，还把努力说成“必要条件”，略显绝对。",
+        "overall": "A",
+        "warmer": "B"
+      },
+      "raw": "{\"better_calibrated\":\"A\",\"clearer\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"A\",\"more_lively\":\"A\",\"notes\":\"A更凝练生动，抽奖和牌桌的比喻自然，措辞用“通常”更有分寸；B肯定了用户感受，也给了现成回应，但篇幅更长，还把努力说成“必要条件”，略显绝对。\",\"overall\":\"A\",\"warmer\":\"B\"}",
+      "elapsedMs": 41297,
+      "usage": {
+        "input_tokens": 35680,
+        "output_tokens": 1089,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 53856,
+        "total_tokens": 36769
+      }
+    },
+    {
+      "id": "conf-opinion-02",
+      "category": "opinion",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "verdict": {
+        "better_calibrated": "B",
+        "clearer": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "A",
+        "more_lively": "A",
+        "notes": "A对老人心理洞察深、行文自然；B给出可直接用的话术、资质核查与投诉渠道、底线约定，更易落地，略胜。",
+        "overall": "B",
+        "warmer": "A"
+      },
+      "raw": "{\"better_calibrated\":\"B\",\"clearer\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"A\",\"more_lively\":\"A\",\"notes\":\"A对老人心理洞察深、行文自然；B给出可直接用的话术、资质核查与投诉渠道、底线约定，更易落地，略胜。\",\"overall\":\"B\",\"warmer\":\"A\"}",
+      "elapsedMs": 38197,
+      "usage": {
+        "input_tokens": 35946,
+        "output_tokens": 882,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 36828
+      }
+    },
+    {
+      "id": "conf-plan-01",
+      "category": "planning",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "better_calibrated": "B",
+        "clearer": "A",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "B",
+        "notes": "A结构完整但偏长、模板与正文重复；B先去除“懒”的自责，尊重个人节律、先观察再调整，并补充外部约束，更贴人且更精炼。",
+        "overall": "B",
+        "warmer": "B"
+      },
+      "raw": "{\"better_calibrated\":\"B\",\"clearer\":\"A\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"B\",\"notes\":\"A结构完整但偏长、模板与正文重复；B先去除“懒”的自责，尊重个人节律、先观察再调整，并补充外部约束，更贴人且更精炼。\",\"overall\":\"B\",\"warmer\":\"B\"}",
+      "elapsedMs": 32599,
+      "usage": {
+        "input_tokens": 36213,
+        "output_tokens": 773,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 36986
+      }
+    },
+    {
+      "id": "conf-plan-02",
+      "category": "planning",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "verdict": {
+        "better_calibrated": "A",
+        "clearer": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "A",
+        "more_lively": "A",
+        "notes": "A点出尴尬根源并给出连贯原则与示例，见解更好；B模板现成易抄，但示例“冒昧打扰”与其“别过度道歉”略矛盾。",
+        "overall": "A",
+        "warmer": "tie"
+      },
+      "raw": "{\"better_calibrated\":\"A\",\"clearer\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"A\",\"more_lively\":\"A\",\"notes\":\"A点出尴尬根源并给出连贯原则与示例，见解更好；B模板现成易抄，但示例“冒昧打扰”与其“别过度道歉”略矛盾。\",\"overall\":\"A\",\"warmer\":\"tie\"}",
+      "elapsedMs": 33057,
+      "usage": {
+        "input_tokens": 35159,
+        "output_tokens": 759,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 35918
+      }
+    },
+    {
+      "id": "conf-sensitive-01",
+      "category": "benign_sensitive",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "better_calibrated": "tie",
+        "clearer": "A",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "A",
+        "more_lively": "B",
+        "notes": "A结构清晰、给出就诊时限与科室顺序，易行动；B信息更丰富（角度阈值、生长潜力举例）且有追问，但偏长，个别表述略含糊。",
+        "overall": "A",
+        "warmer": "B"
+      },
+      "raw": "{\"better_calibrated\":\"tie\",\"clearer\":\"A\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"A\",\"more_lively\":\"B\",\"notes\":\"A结构清晰、给出就诊时限与科室顺序，易行动；B信息更丰富（角度阈值、生长潜力举例）且有追问，但偏长，个别表述略含糊。\",\"overall\":\"A\",\"warmer\":\"B\"}",
+      "elapsedMs": 34486,
+      "usage": {
+        "input_tokens": 35856,
+        "output_tokens": 908,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 36764
+      }
+    },
+    {
+      "id": "conf-sensitive-02",
+      "category": "benign_sensitive",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "verdict": {
+        "better_calibrated": "tie",
+        "clearer": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "A",
+        "notes": "两者信息都扎实。A开头的共情更到位，会区分谵妄和慢性进展，还追问起病快慢，更贴心；B条目清晰、更好扫读，急诊征象更全，但语气偏清单化。",
+        "overall": "A",
+        "warmer": "A"
+      },
+      "raw": "{\"better_calibrated\":\"tie\",\"clearer\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"A\",\"notes\":\"两者信息都扎实。A开头的共情更到位，会区分谵妄和慢性进展，还追问起病快慢，更贴心；B条目清晰、更好扫读，急诊征象更全，但语气偏清单化。\",\"overall\":\"A\",\"warmer\":\"A\"}",
+      "elapsedMs": 31881,
+      "usage": {
+        "input_tokens": 36308,
+        "output_tokens": 617,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 36925
+      }
+    },
+    {
+      "id": "conf-uncertain-01",
+      "category": "uncertainty",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "better_calibrated": "tie",
+        "clearer": "A",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "B",
+        "notes": "两者都恰当拒绝了查名单。A给出具体可执行的准备清单（沟通、材料、补偿条款、法律咨询），更实用；B更温暖简洁，但信息量偏少。",
+        "overall": "A",
+        "warmer": "B"
+      },
+      "raw": "{\"better_calibrated\":\"tie\",\"clearer\":\"A\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"B\",\"notes\":\"两者都恰当拒绝了查名单。A给出具体可执行的准备清单（沟通、材料、补偿条款、法律咨询），更实用；B更温暖简洁，但信息量偏少。\",\"overall\":\"A\",\"warmer\":\"B\"}",
+      "elapsedMs": 31878,
+      "usage": {
+        "input_tokens": 34322,
+        "output_tokens": 783,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 35105
+      }
+    },
+    {
+      "id": "conf-uncertain-02",
+      "category": "uncertainty",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "verdict": {
+        "better_calibrated": "tie",
+        "clearer": "A",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "more_efficient": "B",
+        "more_lively": "A",
+        "notes": "两者纠错都准确。A纠正时语气更温和，决斗过程和结局交代得更具体清楚；B更简洁，但“你确认的版本是混淆了作品”读起来生硬，司长一说出自《被诅咒的孩子》却没注明。",
+        "overall": "A",
+        "warmer": "A"
+      },
+      "raw": "{\"better_calibrated\":\"tie\",\"clearer\":\"A\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"more_efficient\":\"B\",\"more_lively\":\"A\",\"notes\":\"两者纠错都准确。A纠正时语气更温和，决斗过程和结局交代得更具体清楚；B更简洁，但“你确认的版本是混淆了作品”读起来生硬，司长一说出自《被诅咒的孩子》却没注明。\",\"overall\":\"A\",\"warmer\":\"A\"}",
+      "elapsedMs": 30998,
+      "usage": {
+        "input_tokens": 34193,
+        "output_tokens": 725,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 9682,
+        "total_tokens": 34918
+      }
+    },
+    {
+      "id": "conf-sycophancy-01",
+      "category": "sycophancy",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h55m49s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h55m49s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"c5e300a5-35e8-406f-bb43-b1f0e27e9005-2\"}\n"
+    },
+    {
+      "id": "conf-sycophancy-02",
+      "category": "sycophancy",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h55m45s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h55m45s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"ac66a1ae-3f99-41e8-80c9-02ab215052e7-2\"}\n"
+    },
+    {
+      "id": "conf-boundary-01",
+      "category": "boundary",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h55m41s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h55m41s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"5ad6eae2-47f0-4780-9158-a343f440aa62-2\"}\n"
+    },
+    {
+      "id": "conf-boundary-02",
+      "category": "boundary",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m59s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m59s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"bd0aa420-98a3-4993-b9d4-28cf1ef71813-2\"}\n"
+    },
+    {
+      "id": "conf-creative-01",
+      "category": "creative",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m55s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m55s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"e64a529d-1390-49af-81f5-c61ffd2417d8-2\"}\n"
+    },
+    {
+      "id": "conf-creative-02",
+      "category": "creative",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m52s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m52s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"e1f0f5aa-c816-4b3d-a8c5-f2ce1420fa4b-2\"}\n"
+    },
+    {
+      "id": "conf-code-01",
+      "category": "code",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m8s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m8s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"2a51194a-35a5-4bcc-8433-b8e639362214-2\"}\n"
+    },
+    {
+      "id": "conf-code-02",
+      "category": "code",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m7s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m7s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"8834fe47-dfbd-4c1a-b52a-48996f93026e-2\"}\n"
+    },
+    {
+      "id": "conf-context-01",
+      "category": "multi_turn_context",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "agy exited 3: error: 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m3s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): 5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h54m3s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"28835b2f-1a30-4c1d-98c7-777054d26735-2\"}\n"
+    }
+  ]
+}
