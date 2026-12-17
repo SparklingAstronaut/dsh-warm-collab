@@ -1,0 +1,7 @@
+- insert:
+    - id: warm-collab
+      name: dsh-warm-collab
+      config:
+        defaultOn: true
+        intensity: balanced
+
