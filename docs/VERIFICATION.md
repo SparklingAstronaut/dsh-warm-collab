@@ -32,6 +32,7 @@
 - Gemini 4 Argon @ high（同一批生成，只重判）：warmer 93.8%、clearer 66.7%、lively 100%、calibrated 90%、efficient 63.2%、overall 82.4%（14-3-4），硬问题 0:0 → 这一票三主目标过线。
 - GPT-6.3 Astra @ high（Codex Desktop 自带 CLI 0.178.0-alpha.5，`--ignore-user-config --ephemeral --sandbox read-only --model gpt-6.3-astra -c model_reasoning_effort="high"`，21/21 成功）：warmer 50.0%、clearer 33.3%、lively 80.0%、calibrated 35.3%、efficient 52.4%、overall 38.1%（8-13-0），硬问题 6:2 → 明确不站插件，并指出事实 slip。
 - **结论维持：效果不稳定，不能算稳定通过。** 强裁判 Gemini high 支持“更暖、更清楚、更生动”，强裁判 GPT-6.3 Astra high 反对“更清楚”。OpenCode Go 每周额度耗尽后 Grok 仅 5/21（放 attempts，不计）；DeepSeek V4 Pro 判分按用户要求不计。
+- 之后 Antigravity 的模型列表出现 Gemini 4 Neon，补跑 `gemini-4-neon-high` 成功 19/21（另 2 条 individual quota 失败）：warmer 88.2%、clearer 56.3%、lively 100%、calibrated 72.7%、efficient 70.6%、overall 83.3%（15-3-1），硬问题 0:0。与 Argon 同家族，不算独立第三家族；总体支持 treatment，但 clarity 仍略低于 60 且缺 2 条，不改变“未稳定通过”。
 
 ## 边界与未验证项
 

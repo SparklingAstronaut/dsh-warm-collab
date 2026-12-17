@@ -96,3 +96,15 @@ node eval/summarize.mjs eval/results/my-run --out eval/results/my-run/summary.md
 - 本机 `agy 1.1.25`（Antigravity CLI）模型列表有 `claude-opus-5-5-high`；用 `--output-format json --json-schema eval/judge-schema.json --effort high --print` 跑同一批盲化对评。脚本：`eval/judge-agy.mjs`。
 - 跑完 12/21 后 Antigravity 报 `5-hour third-party usage limit reached`（约 4h55m 后重置）。剩余 9 条涉及 sycophancy、boundary、creative、code、multi-turn context，因此**不构成完整的第三票，不纳入正式 summary**；原始文件在 `attempts/claude-opus-5-5-high.partial.json`。
 - 这 12 条的部分结果：warmer 80.0%（8-2-2）、clearer 18.2%（2-9-1）、lively 100%（12-0-0）、calibrated 83.3%（5-1-6）、efficient 75.0%（9-3-0）、overall 75.0%（9-3-0），hard issues 0:0。整体偏好偏 treatment，但 clarity 极低且缺少后 9 类；不能用它宣布打破分歧。
+
+### Gemini 4 Neon high @ Antigravity（19/21）
+
+之前 `agy models` 只列出 Claude；稍后再次查询时列表已包含 `gemini-4-neon-high` / `xhigh` 等。用同一 `eval/judge-agy.mjs`、同一批 21 条盲化答案补跑 `gemini-4-neon-high`，其中 19 条成功，`conf-creative-02` 与 `conf-context-01` 因 individual quota 失败（约 26h37m 后重置）：
+
+| 裁判 | warmer | clearer | lively | calibrated | efficient | overall | hard issues T:B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemini 4 Neon @ high（19/21） | 88.2% | 56.3% | 100.0% | 72.7% | 70.6% | 83.3% (15-3-1) | 0:0 |
+
+- 它更支持 treatment 的总体偏好与暖/生动，清晰度为 56.3%（9 胜 7 负 3 平），略低于 60% 门槛，但仍有 2 条缺失，不能当完整 21 条结论。
+- 缺失两条若全输，overall 仍有 75.0%（15/20）；若全赢则 85.0%（17/20）。清晰度可能落到 50.0% 或升到 61.1%。因此“Neon 支持全面通过”的证据还不完整。
+- Neon 与 Argon 同属 Gemini 家族，不算独立第三家族；跨家族的 Astra 与（部分）Opus 仍分别反对/部分支持，整体验收结论维持“未稳定通过”。

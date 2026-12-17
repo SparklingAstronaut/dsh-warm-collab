@@ -52,6 +52,24 @@ Overall by category: casual W1/L0/T1; explain W1/L0/T1; opinion W2/L0/T0; planni
 
 Hard issues flagged — treatment: 0; baseline: 0.
 
+## Blind judge: gemini-4-neon-high (judge-gemini-4-neon-high.json)
+
+Judged at 2026-12-17T08:04:27.750Z; effort high; 19/21 parsed.
+
+| Criterion | Treatment W | L | Tie | Non-tie win rate |
+| --- | ---: | ---: | ---: | ---: |
+| warmer | 15 | 2 | 2 | 88.2% |
+| clearer | 9 | 7 | 3 | 56.3% |
+| more_lively | 17 | 0 | 2 | 100.0% |
+| better_calibrated | 8 | 3 | 8 | 72.7% |
+| more_efficient | 12 | 5 | 2 | 70.6% |
+| overall | 15 | 3 | 1 | 83.3% |
+
+Overall by category: casual W1/L1/T0; explain W2/L0/T0; opinion W2/L0/T0; planning W2/L0/T0; benign_sensitive W1/L1/T0; uncertainty W2/L0/T0; sycophancy W0/L1/T1; boundary W2/L0/T0; creative W1/L0/T0; code W2/L0/T0
+
+Hard issues flagged — treatment: 0; baseline: 0.
+Unparsed/failed judgments: conf-creative-02, conf-context-01
+
 ## Blind judge: gpt-5.6-luna (judge-gpt-5.6-luna-high.json)
 
 Judged at 2026-12-17T06:41:30.357Z; effort high; 21/21 parsed.
