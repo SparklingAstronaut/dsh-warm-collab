@@ -1,0 +1,35 @@
+# Warm Collab 验证记录
+
+日期：2026-12-17（Asia/Shanghai）。所有结论均对应本次实际命令输出；没有把静态检查或旧模型评测当作当前版本的效果证据。
+
+## 环境与安装
+
+- 运行中 DSH：`0.3.0-rc.2`（`cordis_inspect` Runtime.getVersion）。
+- 目标 profile：desktop；插件以 link 安装到 `/Users/michaelli/Desktop/dsh-warm-collab`。
+- 安装前备份：`/Users/michaelli/.dsh/profile-backups/desktop-before-warm-collab-20261217-141308/`，含 `package.json`、`cordis.patch.yml`、`pnpm-lock.yaml`、`cordis.yml`、`SHA256SUMS.txt`。
+- `plugin_manager install_bundle target=/Users/michaelli/Desktop/dsh-warm-collab` 返回：`stage: enable`、`enabled: true`、`changed: true`、`application: applied`、`warnings: []`。随后修改代码，用 `plugin_manager set_plugin target=include:warm-collab enabled:true` 触发 profile 重组，返回 `application: applied`。
+- `cordis_inspect` 的 `conversation.input.left`：occupants 含 `{registrant:"warm-collab", id:"warm-collab", order:45, active:true}`。
+- 在已登录的 DSH Web 页面（127.0.0.1:64892）实际看到 `role=switch` 的「暖流协作风格：已开启」；点击变为 `aria-checked=false`、标题「暖流已关闭 · 点击开启 · 平衡档」，状态文件写 `enabled:false`；再点击恢复 `true`。验证后删除状态文件，回到「新会话默认开启」且没有残留显式记录。
+- 安装后宿主确实在 system prompt 中注入了 `warm-collab:style` 段（可在会话系统消息中看到当前 1155 字符 balanced 提示）；`cordis_inspect` 的 Host Config 目录没有该 row 的 schema（插件未声明 Config schema），配置读取仍由 loader 传入并在 `apply` 校验；错误类型会显式回报而不是静默接受。
+
+## 自动化
+
+- `npm test`：**36 tests, 36 pass, 0 fail, exit 0**（2026-12-17 最终重跑）。
+- 覆盖：三档提示/长度/安全护栏；状态默认、隔离、持久化、损坏恢复、未知版本备份、不可读文件保护、双进程并发、默认等价项压缩、路径稳定；Host 注入/关闭、scope、路由方法/Content-Type/body 上限、Origin/Host/loopback/scheme/Sec-Fetch-Site、错误收敛、写失败回滚；Client 模块、locale、slot 注册、同源 fetch、失败拒绝；清单、导出、SVG、文档断言。
+- 额外：`npm pack --dry-run` 验证打包文件列表；`xmllint --noout icon.svg` 通过；`node --check` 所有 JS 通过；`git diff --check` 干净。
+
+## 真实模型行为评估
+
+- 完整方法、原始记录和每轮判决见 [`eval/README.md`](../eval/README.md)、`eval/results/…/generations.json`、`judge-*.json`、`summary.md`。
+- 开发迭代 1（旧 725 字符提示、OpenCode Go `deepseek-v4.1-flash`、25 条）：发现了代码/SQL 正确性与完整度回退，不能作为交付证据（两名裁判的总体偏好 75% / 44%，合并 29 胜 20 负 1 平 = 59.2% 非平局胜率，硬问题 6:0）。据此修订了提示。
+- 迭代 2（999 字符提示、官方 `deepseek-flash`、25 条 heldout）：Gemini overall 78.3%、clearer 66.7%；GPT overall 52.0%、clearer 40.0%。仍发现 treatment 编造个人经历、Perl `\Z` 过度概括两处校准问题。据此加入“不编造经历/不补造事实”“拿不准的版本细节别写死”。
+- **迭代 3 / 当前版本**（1155 字符提示、官方 `deepseek-flash`、21 条新 confirmation）：Gemini 低推理 overall 84.2%、clearer 42.1%、warmer 81.3%、lively 88.9%，硬问题 0:0；GPT 低推理 overall 42.9%、clearer 33.3%；事后加跑 GPT 高推理 overall 38.1%、clearer 28.6%。效率：输出 token -5.3%、平均 prompt tokens 63→825、平均耗时 +10.7%。
+- **验收结论：未完全通过。** 暖与灵动有证据，但清晰度未达到预设 60% 非平局胜率，GPT 总体偏好不站插件，属于“可试用候选”。未把这一版宣传为达到 GPT-6.3 体感或通过全部门槛。
+- 代码/UX 独立审查（两个只读子代理）发现并修复：状态文件多进程丢更新（文件锁）、不可读/未知版本文件被覆盖（前置备份/拒写）、2001 条裁剪造成偏好翻转（改为省略默认等价项、永不静默淘汰）、路由 loopback/scheme/same-site 校验过宽、配置类型静默接受、跨会话旧写入污染、无 hover/失败反馈、disabled 丢焦点等。剩余已知限制写进 README/详情。
+
+## 边界与未验证项
+
+- 未做真正的模型权重后训练；插件只是推理期提示。没有改模型能力上限、原生多模态或采样参数。
+- 固定提示集 + LLM 裁判不是全场景保证；裁判会出错、结论有分歧，硬问题需回看原文确认。低推理与高推理 GPT 都被保留，不挑选有利分数。
+- 未测试其他模型、其他 profile、Windows、DSH 0.3.x 其他版本；未把 gentle/expressive 做真实模型行为验收。
+- 英文界面、亮色主题、键盘操作仅做了代码检查（看门狗审查还做了只读 DOM 探测）；未人工完成全部主题的视觉审计。

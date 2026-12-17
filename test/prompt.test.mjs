@@ -53,8 +53,8 @@ test('all intensities are bounded, deterministic and keep the hard guardrails', 
     const second = renderPrompt(intensity)
     assert.equal(first, second)
     assert.equal(first, first.trim())
-    assert.ok(first.length >= 500 && first.length <= 1000, `${intensity}: ${first.length} chars`)
-    for (const guard of ['不为了显得聪明而猜', '不为让我舒服而附和', '确实有害的请求简短拒绝', '代码、命令、数据、引用、公式']) {
+    assert.ok(first.length >= 500 && first.length <= 1200, `${intensity}: ${first.length} chars`)
+    for (const guard of ['不为了显得聪明而猜', '不为让我舒服而附和', '确实有害的请求简短拒绝', '不虚构自己的经历', '具体技术细节、标准库行为', '代码、命令、数据、引用、公式']) {
       assert.ok(first.includes(guard), `${intensity} missing ${guard}`)
     }
   }
@@ -72,4 +72,3 @@ test('gentle lowers performance and expressive raises vividness without changing
   assert.doesNotMatch(gentle, /可以自然幽默/)
   assert.doesNotMatch(expressive, /少用修辞和刻意幽默/)
 })
-
