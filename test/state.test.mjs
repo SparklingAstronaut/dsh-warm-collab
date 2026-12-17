@@ -126,20 +126,18 @@ test('state stays bounded by pruning the oldest sessions', (t) => {
   assert.equal(store.getEnabled('session-a'), true)
 })
 
-test('resolveStatePath is profile-local and stays inside DSH_HOME', () => {
+test('resolveStatePath is stable under DSH_HOME across profile-launched environments', () => {
   const home = path.join(os.tmpdir(), 'warm-home')
-  const profile = path.join(home, 'profiles', 'desktop')
   assert.equal(
-    resolveStatePath({ DSH_HOME: home, DSH_PROFILE: 'desktop', DSH_PROFILE_DIR: profile }),
-    path.join(profile, 'warm-collab-state.json'),
+    resolveStatePath({ DSH_HOME: home, DSH_PROFILE: 'desktop', DSH_PROFILE_DIR: path.join(home, 'profiles', 'desktop') }),
+    path.join(home, 'warm-collab-state.json'),
   )
   assert.equal(
     resolveStatePath({ DSH_HOME: home, DSH_PROFILE: 'desktop', DSH_PROFILE_DIR: '/tmp/outside' }),
-    path.join(home, 'profiles', 'desktop', 'warm-collab-state.json'),
+    path.join(home, 'warm-collab-state.json'),
   )
   assert.equal(
     resolveStatePath({ DSH_HOME: home }),
     path.join(home, 'warm-collab-state.json'),
   )
 })
-

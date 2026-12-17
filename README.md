@@ -17,7 +17,7 @@
 
 - 实心太阳带光芒：当前会话已开启，默认开启。
 - 空心太阳：当前会话已关闭；点击立即开启或关闭。
-- 切换只影响当前会话，按会话保存在 profile 目录的 `warm-collab-state.json`，重启后保持。
+- 切换只影响当前会话，按会话保存在 `~/.dsh/warm-collab-state.json`，重启后保持。
 - 关闭后下一条请求不再注入本插件的提示词；DSH 会向该会话发一次系统级的“旧指令失效”提示，之后零注入。
 
 无独立界面或联网页面。插件页显示「暖流 · Warm Collab」及说明。
@@ -51,7 +51,7 @@
 dsh plugin --profile desktop remove dsh-warm-collab
 ```
 
-安装前先备份 profile 的 `package.json`、`cordis.patch.yml`、`pnpm-lock.yaml`。卸载后插件不再加载；`~/.dsh/profiles/desktop/warm-collab-state.json` 可保留供重装恢复，也可手动删除。若需恢复安装前状态，停止 DSH 后将备份文件放回并重新启动。
+安装前先备份 profile 的 `package.json`、`cordis.patch.yml`、`pnpm-lock.yaml`。卸载后插件不再加载；`~/.dsh/warm-collab-state.json` 可保留供重装恢复，也可手动删除。若需恢复安装前状态，停止 DSH 后将备份文件放回并重新启动。
 
 ## 验证
 

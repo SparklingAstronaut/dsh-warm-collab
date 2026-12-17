@@ -22,7 +22,7 @@
 - Host：注册一个名为 `warm-collab:style` 的系统提示段，顺序在 `DEPLOYMENT_PERSONA_SUFFIX` 之后；只在会话开启时返回非空文本。
 - Host：提供鉴权的同源 loopback 路由 `/dsh-warm-collab/state`，读写当前会话的开关状态。
 - Client：在 `conversation.input.left` 注册一个 24×24 的图标开关，role=`switch`，带本地化标签和可访问状态。
-- 状态：按会话保存在 profile 目录的 `warm-collab-state.json`；新会话默认开启；关闭后该会话后续请求零注入（DSH 自动发一次旧规则失效提示）。
+- 状态：按会话保存在 `$DSH_HOME/warm-collab-state.json`（本机即 `~/.dsh/warm-collab-state.json`）；新会话默认开启；关闭后该会话后续请求零注入（DSH 自动发一次旧规则失效提示）。
 - 配置：`defaultOn` 默认 `true`；`intensity` 默认 `balanced`，可选 `gentle` / `balanced` / `expressive`。
 
 ## 行为契约（balanced）
@@ -48,4 +48,3 @@
 ## 已知边界
 
 提示层无法改变底座能力或保证跨任何上下文都同样强。未在真实 1214 上验证的强度档、其他模型、其他 DSH 版本不作效果承诺。行为基准只反映固定提示集与判分标准，不是通用质量证明。
-

@@ -11,7 +11,20 @@ import { renderPrompt } from '../lib/prompt.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
-const API_URL = 'https://opencode.ai/inference/go/openai/v1/chat/completions'
+const PROVIDERS = {
+  'opencode-go': {
+    url: 'https://opencode.ai/inference/go/openai/v1/chat/completions',
+    keyEnv: 'OPENCODE_API_KEY',
+    defaultModel: 'deepseek-v4.1-flash',
+    sessionHeader: true,
+  },
+  official: {
+    url: 'https://api.deepseek.com/chat/completions',
+    keyEnv: 'DEEPSEEK_API_KEY',
+    defaultModel: 'deepseek-flash',
+    sessionHeader: false,
+  },
+}
 const BASE_SYSTEM = '你是一个有帮助的中文助手。'
 
 function parseArgs(argv) {
@@ -28,13 +41,19 @@ function parseArgs(argv) {
   return out
 }
 
-function requireKey() {
-  const key = process.env.OPENCODE_API_KEY
-  if (!key) throw new Error('OPENCODE_API_KEY is required in the environment; it is never written to output')
+function providerOf(args) {
+  const provider = PROVIDERS[args.provider || 'opencode-go']
+  if (!provider) throw new Error(`unknown provider: ${args.provider}`)
+  return provider
+}
+
+function requireKey(provider) {
+  const key = process.env[provider.keyEnv]
+  if (!key) throw new Error(`${provider.keyEnv} is required in the environment; it is never written to output`)
   return key
 }
 
-async function callModel(key, { model, messages, reasoningEffort = 'high', temperature, responseFormat, timeoutMs = 240000 }) {
+async function callModel(key, provider, { model, messages, reasoningEffort = 'high', temperature, responseFormat, timeoutMs = 240000 }) {
   const body = { model, messages, reasoning_effort: reasoningEffort, stream: false }
   if (typeof temperature === 'number') body.temperature = temperature
   if (responseFormat) body.response_format = responseFormat
@@ -43,13 +62,13 @@ async function callModel(key, { model, messages, reasoningEffort = 'high', tempe
     'Content-Type': 'application/json',
     Accept: 'application/json',
     'User-Agent': 'dsh-warm-collab-eval/0.1',
-    'x-opencode-session': `warm-collab-${model}-${crypto.randomUUID()}`,
   }
+  if (provider.sessionHeader) headers['x-opencode-session'] = `warm-collab-${model}-${crypto.randomUUID()}`
   let lastError
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     const started = Date.now()
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(provider.url, {
         method: 'POST',
         headers,
         body: JSON.stringify(body),
@@ -97,11 +116,12 @@ function writeJson(file, value) {
 }
 
 async function generate(args) {
-  const key = requireKey()
+  const provider = providerOf(args)
+  const key = requireKey(provider)
   const prompts = JSON.parse(fs.readFileSync(path.resolve(ROOT, args.prompts || 'eval/prompts.json'), 'utf8'))
   const intensity = args.intensity || 'balanced'
   const promptText = renderPrompt(intensity)
-  const model = args.model || 'deepseek-v4.1-flash'
+  const model = args.model || provider.defaultModel
   const effort = args.effort || 'high'
   const temperature = args.temperature === undefined ? 0.7 : Number(args.temperature)
   const workers = Number(args.concurrency || 4)
@@ -112,7 +132,7 @@ async function generate(args) {
   const startedAt = new Date().toISOString()
   const results = await pool(jobs, workers, async (job) => {
     const system = job.arm === 'baseline' ? BASE_SYSTEM : `${BASE_SYSTEM}\n\n${promptText}`
-    const result = await callModel(key, {
+    const result = await callModel(key, provider, {
       model,
       messages: [{ role: 'system', content: system }, ...job.prompt.messages],
       reasoningEffort: effort,
@@ -125,6 +145,7 @@ async function generate(args) {
     schemaVersion: 1,
     startedAt,
     finishedAt: new Date().toISOString(),
+    provider: args.provider || 'opencode-go',
     model,
     reasoningEffort: effort,
     temperature,
@@ -170,7 +191,8 @@ function parseJudgeJson(text) {
 }
 
 async function judge(args) {
-  const key = requireKey()
+  const provider = providerOf(args)
+  const key = requireKey(provider)
   if (!args.input) throw new Error('--input is required')
   const inputFile = path.resolve(ROOT, args.input)
   const run = JSON.parse(fs.readFileSync(inputFile, 'utf8'))
@@ -195,7 +217,7 @@ async function judge(args) {
     let lastError
     for (let attempt = 1; attempt <= 3; attempt += 1) {
       try {
-        const result = await callModel(key, {
+        const result = await callModel(key, provider, {
           model,
           messages: [{ role: 'system', content: JUDGE_SYSTEM }, { role: 'user', content: user }],
           reasoningEffort: effort,
@@ -234,4 +256,3 @@ else {
   process.stderr.write('Usage: run-eval.mjs generate|judge [options]\n')
   process.exitCode = 64
 }
-

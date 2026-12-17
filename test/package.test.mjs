@@ -22,7 +22,7 @@ test('manifest is a private, dependency-free DSH bundle with client half', () =>
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.equal(pkg.dsh.client.immediately, true)
   assert.ok(pkg.engines.dsh.includes('0.3.0'))
-  for (const mandatory of ['index.js', 'client.js', 'lib', 'cordis.patch.yml', 'locale', 'icon.svg', 'docs', 'README.md']) {
+  for (const mandatory of ['index.js', 'client.js', 'lib', 'cordis.patch.yml', 'locale', 'icon.svg', 'docs', 'test', 'eval', 'README.md']) {
     assert.ok(pkg.files.includes(mandatory), `files missing ${mandatory}`)
   }
   assert.equal(pkg.scripts.test, 'node --test test/*.test.mjs')
@@ -74,4 +74,3 @@ test('documentation exists and makes only bounded, honest claims', () => {
   assert.ok(detail.length > 200)
   assert.ok(detail.includes('暖流') || detail.includes('warm'))
 })
-

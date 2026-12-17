@@ -21,6 +21,8 @@
     "locale",
     "icon.svg",
     "docs",
+    "test",
+    "eval",
     "README.md",
     "LICENSE"
   ],
