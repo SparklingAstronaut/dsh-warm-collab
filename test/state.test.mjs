@@ -17,7 +17,7 @@ function tempFile() {
   return { dir, file: path.join(dir, 'warm-collab-state.json') }
 }
 
-test('missing state follows defaultOn for every valid session', (t) => {
+test('missing state follows defaultOn for every valid session', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   const on = createStore({ filePath: file, defaultOn: true })
@@ -27,17 +27,17 @@ test('missing state follows defaultOn for every valid session', (t) => {
   assert.equal(fs.existsSync(file), false)
 })
 
-test('toggle is isolated per session, persistent and reloads from disk', (t) => {
+test('toggle is isolated per session, persistent and reloads from disk', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   let now = 1000
   const store = createStore({ filePath: file, defaultOn: true, now: () => now++ })
-  assert.equal(store.setEnabled('session-a', false), false)
+  assert.equal(await store.setEnabled('session-a', false), false)
   assert.equal(store.getEnabled('session-a'), false)
   assert.equal(store.getEnabled('session-b'), true)
   assert.equal(store.getEnabled('session-c'), true)
-  assert.equal(store.setEnabled('session-b', false), false)
-  assert.equal(store.setEnabled('session-a', true), true)
+  assert.equal(await store.setEnabled('session-b', false), false)
+  assert.equal(await store.setEnabled('session-a', true), true)
   assert.equal(store.getEnabled('session-a'), true)
   assert.equal(store.getEnabled('session-b'), false)
   const reloaded = createStore({ filePath: file, defaultOn: true })
@@ -46,16 +46,16 @@ test('toggle is isolated per session, persistent and reloads from disk', (t) => 
   assert.equal(reloaded.getEnabled('session-new'), true)
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'))
   assert.equal(doc.version, STATE_VERSION)
-  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-b'])
+  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-a', 'session-b'])
   assert.equal(typeof doc.sessions['session-b'].updatedAt, 'number')
 })
 
-test('defaultOff stores an explicit opt-in for one session only', (t) => {
+test('defaultOff stores an explicit opt-in for one session only', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   const store = createStore({ filePath: file, defaultOn: false })
   assert.equal(store.getEnabled('session-a'), false)
-  store.setEnabled('session-a', true)
+  await store.setEnabled('session-a', true)
   assert.equal(store.getEnabled('session-a'), true)
   assert.equal(store.getEnabled('session-b'), false)
 })
@@ -67,25 +67,25 @@ test('session identifiers reject unsafe or malformed keys', () => {
   }
 })
 
-test('store rejects invalid session ids without creating a file', (t) => {
+test('store rejects invalid session ids without creating a file', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   const store = createStore({ filePath: file })
   for (const bad of ['', '__proto__', 'constructor', '../escape']) {
     assert.equal(store.getEnabled(bad), true)
-    assert.throws(() => store.setEnabled(bad, false), /invalid session/i)
+    await assert.rejects(store.setEnabled(bad, false), /invalid session/i)
   }
   assert.equal(fs.existsSync(file), false)
 })
 
-test('corrupt state falls back to default and is preserved before the next write', (t) => {
+test('corrupt state disables injection and is preserved before the next write', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   fs.writeFileSync(file, '{not-json', 'utf8')
   let now = 1700000000000
   const store = createStore({ filePath: file, defaultOn: true, now: () => now })
-  assert.equal(store.getEnabled('session-a'), true)
-  store.setEnabled('session-a', false)
+  assert.equal(store.getEnabled('session-a'), false)
+  await store.setEnabled('session-a', false)
   assert.equal(store.getEnabled('session-a'), false)
   const backups = fs.readdirSync(dir).filter((name) => name.startsWith('warm-collab-state.json.corrupt-'))
   assert.equal(backups.length, 1)
@@ -93,7 +93,7 @@ test('corrupt state falls back to default and is preserved before the next write
   assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).sessions['session-a'].enabled, false)
 })
 
-test('malformed entries and legacy boolean values are normalized on read', (t) => {
+test('malformed entries and legacy boolean values are normalized on read', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   fs.writeFileSync(file, JSON.stringify({
@@ -114,48 +114,52 @@ test('malformed entries and legacy boolean values are normalized on read', (t) =
   assert.equal(store.getEnabled('bad id'), true)
 })
 
-test('default-equivalent entries are omitted and non-default preferences are never evicted', (t) => {
+test('explicit choices persist independently of defaults', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   let now = 100
   const store = createStore({ filePath: file, defaultOn: true, now: () => now++ })
-  for (const id of ['session-a', 'session-b', 'session-c', 'session-d']) store.setEnabled(id, false)
-  store.setEnabled('session-b', true) // back to default: no need to persist
+  for (const id of ['session-a', 'session-b', 'session-c', 'session-d']) await store.setEnabled(id, false)
+  await store.setEnabled('session-b', true)
   assert.equal(store.getEnabled('session-b'), true)
   const doc = readStateFile(file)
-  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-a', 'session-c', 'session-d'])
-  assert.equal(doc.sessions['session-b'], undefined)
+  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-a', 'session-b', 'session-c', 'session-d'])
+  assert.equal(doc.sessions['session-b'].enabled, true)
   // A later default change must not be able to flip an explicit saved preference.
   const asDefaultOff = createStore({ filePath: file, defaultOn: false })
   assert.equal(asDefaultOff.getEnabled('session-a'), false)
-  assert.equal(asDefaultOff.getEnabled('session-b'), false)
+  assert.equal(asDefaultOff.getEnabled('session-b'), true)
 })
 
-test('state with an unknown schema version is backed up before writing', (t) => {
+test('state with an unknown schema version is backed up before writing', async (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   fs.writeFileSync(file, JSON.stringify({ version: 999, sessions: { 'session-a': { enabled: false, updatedAt: 1 } } }))
   const store = createStore({ filePath: file, defaultOn: true })
-  assert.equal(store.getEnabled('session-a'), true)
-  store.setEnabled('session-b', false)
+  assert.equal(store.getEnabled('session-a'), false)
+  await store.setEnabled('session-b', false)
   const backups = fs.readdirSync(dir).filter((name) => name.includes('.corrupt-'))
   assert.equal(backups.length, 1)
   assert.match(fs.readFileSync(path.join(dir, backups[0]), 'utf8'), /"version":999/)
   assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(file, 'utf8')).sessions), ['session-b'])
 })
 
-test('an unreadable state file is never silently overwritten', (t) => {
+test('an unreadable state file is never silently overwritten', async (t) => {
   const { dir, file } = tempFile()
-  t.after(() => {
-    try { fs.chmodSync(file, 0o600) } catch {}
-    fs.rmSync(dir, { recursive: true, force: true })
-  })
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   const original = JSON.stringify({ version: 1, sessions: { 'session-a': { enabled: false, updatedAt: 1 } } })
   fs.writeFileSync(file, original)
-  fs.chmodSync(file, 0o000)
-  const store = createStore({ filePath: file, defaultOn: true })
-  assert.throws(() => store.setEnabled('session-b', false), /not readable/i)
-  fs.chmodSync(file, 0o600)
+  // Deterministic even in root-run CI where chmod 000 does not deny reads.
+  const fsImpl = {
+    ...fs,
+    readFileSync(target, ...args) {
+      if (target === file) throw Object.assign(new Error('permission denied'), { code: 'EACCES' })
+      return fs.readFileSync(target, ...args)
+    },
+  }
+  const store = createStore({ filePath: file, fsImpl })
+  assert.equal(store.getEnabled('session-a'), false)
+  await assert.rejects(store.setEnabled('session-b', false), /not readable/i)
   assert.equal(fs.readFileSync(file, 'utf8'), original)
   assert.equal(fs.readdirSync(dir).filter((name) => name.includes('.corrupt-')).length, 0)
 })
@@ -170,7 +174,7 @@ test('two processes sharing the state file do not lose each other\'s updates', a
     const { STATE_FILE, SESSION_ID, GO_FILE, READY_FILE } = process.env;
     fs.writeFileSync(READY_FILE, 'ready');
     while (!fs.existsSync(GO_FILE)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
-    createStore({ filePath: STATE_FILE, defaultOn: true }).setEnabled(SESSION_ID, false);
+    await createStore({ filePath: STATE_FILE, defaultOn: true }).setEnabled(SESSION_ID, false);
   `
   const children = ['session-a', 'session-b'].map((id) => {
     const ready = path.join(dir, `${id}.ready`)
@@ -211,4 +215,65 @@ test('resolveStatePath is stable under DSH_HOME across profile-launched environm
     resolveStatePath({ DSH_HOME: home }),
     path.join(home, 'warm-collab-state.json'),
   )
+})
+
+test('a live lock yields to timers even when its timestamp is old', async t => {
+  const { dir, file } = tempFile()
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const lock = file + '.lock'
+  fs.writeFileSync(lock, String(process.pid))
+  fs.utimesSync(lock, 1, 1)
+  let released = false
+  const timer = setTimeout(() => {
+    fs.unlinkSync(lock)
+    released = true
+  }, 30)
+  t.after(() => clearTimeout(timer))
+  await createStore({ filePath: file }).setEnabled('a', false)
+  assert.equal(released, true)
+})
+
+test('cache avoids rereads, detects atomic replacement and deletion', async t => {
+  const { dir, file } = tempFile()
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const writer = createStore({ filePath: file })
+  await writer.setEnabled('a', false)
+  let reads = 0
+  const reader = createStore({ filePath: file, fsImpl: {
+    ...fs, readFileSync(...args) { reads++; return fs.readFileSync(...args) },
+  } })
+  for (let i = 0; i < 100; i++) assert.equal(reader.getEnabled('a'), false)
+  assert.equal(reads, 1)
+  await writer.setEnabled('a', true)
+  assert.equal(reader.getEnabled('a'), true)
+  assert.equal(reads, 2)
+  await writer.setEnabled('a', false)
+  assert.equal(reader.getEnabled('a'), false)
+  fs.unlinkSync(file)
+  assert.equal(reader.getEnabled('a'), true)
+})
+
+test('an explicit off survives changing the default to on', async t => {
+  const { dir, file } = tempFile()
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  await createStore({ filePath: file, defaultOn: false }).setEnabled('a', false)
+  assert.equal(createStore({ filePath: file }).getEnabled('a'), false)
+})
+
+test('abandoned lock is recovered and release leaves a replacement lock intact', async t => {
+  const { dir, file } = tempFile()
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const lock = file + '.lock'
+  fs.writeFileSync(lock, '')
+  fs.utimesSync(lock, 1, 1)
+  const fsImpl = {
+    ...fs,
+    renameSync(from, to) {
+      fs.renameSync(from, to)
+      fs.unlinkSync(lock)
+      fs.writeFileSync(lock, 'replacement')
+    },
+  }
+  await createStore({ filePath: file, fsImpl }).setEnabled('a', true)
+  assert.equal(fs.readFileSync(lock, 'utf8'), 'replacement')
 })

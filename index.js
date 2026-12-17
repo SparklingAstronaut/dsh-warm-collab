@@ -116,10 +116,10 @@ export function apply(ctx, config = {}) {
     : resolveStatePath(process.env)
   const store = createStore({ filePath: stateFile, defaultOn })
   const styleText = renderPrompt(intensity)
-  const publicState = (sessionId) => ({
+  const publicState = (sessionId, enabled = store.getEnabled(sessionId, { strict: true })) => ({
     ok: true,
     sessionId,
-    enabled: store.getEnabled(sessionId),
+    enabled,
     intensity,
     defaultOn,
   })
@@ -160,7 +160,11 @@ export function apply(ctx, config = {}) {
             sendJson(res, 400, { ok: false, error: 'invalid_session_id' })
             return
           }
-          sendJson(res, 200, publicState(sessionId))
+          try {
+            sendJson(res, 200, publicState(sessionId))
+          } catch {
+            sendJson(res, 503, { ok: false, error: 'state_read_failed' })
+          }
           return
         }
         if (method === 'POST') {
@@ -194,8 +198,8 @@ export function apply(ctx, config = {}) {
             return
           }
           try {
-            store.setEnabled(payload.sessionId, payload.enabled)
-            sendJson(res, 200, publicState(payload.sessionId))
+            await store.setEnabled(payload.sessionId, payload.enabled)
+            sendJson(res, 200, publicState(payload.sessionId, payload.enabled))
           } catch {
             sendJson(res, 500, { ok: false, error: 'state_write_failed' })
           }

@@ -8,6 +8,7 @@ const CLIENT_SOURCE = fs.readFileSync(new URL('../client.js', import.meta.url), 
 function loadClient() {
   let definition
   const sandbox = {
+    AbortController, setTimeout, clearTimeout,
     window: { __ModuleLoader__: { load(def) { definition = def } } },
   }
   vm.createContext(sandbox)
@@ -127,4 +128,30 @@ test('switch uses the chosen 2A spectrum-bars glyph instead of a sun', () => {
     assert.doesNotMatch(text, /太阳|sun icon/i, `${file} still describes a sun icon`)
     assert.match(text, /色谱短条|spectrum/i, `${file} should describe the spectrum-bars icon`)
   }
+})
+
+test('timed out POST is aborted and confirmed by GET even if the reply was lost', async () => {
+  const { writeAndConfirm } = loadClient().module.__test
+  const methods = []
+  const result = await writeAndConfirm('a', false, async (_, init) => {
+    methods.push(init.method)
+    if (init.method === 'POST') return new Promise((_, reject) => {
+      init.signal.addEventListener('abort', () => reject(init.signal.reason))
+    })
+    return { ok: true, json: async () => ({ ok: true, sessionId: 'a', enabled: false }) }
+  }, 10)
+  assert.deepEqual(methods, ['POST', 'GET'])
+  assert.equal(result.enabled, false)
+  assert.ok(!result.writeError)
+})
+
+test('failed write reflects server state and a failed confirmation allows retry', async () => {
+  const { writeAndConfirm } = loadClient().module.__test
+  const result = await writeAndConfirm('a', false, async (_, init) => {
+    if (init.method === 'POST') throw new Error('offline')
+    return { ok: true, json: async () => ({ ok: true, sessionId: 'a', enabled: true }) }
+  })
+  assert.equal(result.enabled, true)
+  assert.equal(result.writeError, true)
+  await assert.rejects(writeAndConfirm('a', true, async () => { throw new Error('offline') }), /offline/)
 })

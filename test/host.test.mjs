@@ -248,3 +248,21 @@ test('runtime host code has no network, credential, shell or shared-file side ef
   assert.doesNotMatch(source, /process\.env\[/)
   assert.match(state, /renameSync/) // atomic persistence
 })
+
+test('read failures preserve disabled sessions, report 503 and recover', async t => {
+  const file = tempState(t)
+  const host = makeHost({ stateFile: file })
+  const prompt = () => host.sections[0].text({ session: { id: 'a' } })
+  const get = () => call(host.route, { url: ROUTE_STATE + '?sessionId=a' })
+  fs.writeFileSync(file, JSON.stringify({ version: 1, sessions: { a: false } }))
+  assert.equal(prompt(), '')
+  fs.unlinkSync(file)
+  fs.mkdirSync(file)
+  assert.equal(prompt(), '')
+  assert.equal((await get()).status, 503)
+  assert.equal(makeHost({ stateFile: file }).sections[0].text({ session: { id: 'a' } }), '')
+  fs.rmdirSync(file)
+  fs.writeFileSync(file, JSON.stringify({ version: 1, sessions: { a: true } }))
+  assert.equal((await get()).json.enabled, true)
+  assert.equal(prompt(), renderPrompt('balanced'))
+})

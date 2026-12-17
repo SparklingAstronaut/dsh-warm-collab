@@ -12,12 +12,12 @@ window.__ModuleLoader__.load({
       'title.off': '暖流已关闭 · 点击开启',
       'title.loading': '暖流正在读取当前会话状态…',
       'title.error': '暖流状态读取失败 · 点击重试',
-      'title.writeError': '切换失败，已恢复原状态 · 可再次点击重试',
+      'title.writeError': '切换失败，已重新读取状态 · 可再次点击重试',
       'aria.on': '暖流协作风格：已开启',
       'aria.off': '暖流协作风格：已关闭',
       'aria.loading': '暖流协作风格：正在读取',
       'aria.error': '暖流协作风格：状态读取失败，点击重试',
-      'status.writeError': '暖流切换失败，已恢复原状态',
+      'status.writeError': '暖流切换失败，已重新读取状态',
       'intensity.gentle': '轻暖档',
       'intensity.balanced': '平衡档',
       'intensity.expressive': '生动档',
@@ -29,12 +29,12 @@ window.__ModuleLoader__.load({
       'title.off': 'Warm Collab is off · click to turn on',
       'title.loading': 'Warm Collab is reading this session…',
       'title.error': 'Warm Collab could not read its state · click to retry',
-      'title.writeError': 'Switch failed; the previous state was restored · click to retry',
+      'title.writeError': 'Switch failed; state refreshed · click to retry',
       'aria.on': 'Warm collaboration style: on',
       'aria.off': 'Warm collaboration style: off',
       'aria.loading': 'Warm collaboration style: loading',
       'aria.error': 'Warm collaboration style: could not read state, click to retry',
-      'status.writeError': 'Warm Collab switch failed; the previous state was restored',
+      'status.writeError': 'Warm Collab switch failed; state refreshed',
       'intensity.gentle': 'gentle',
       'intensity.balanced': 'balanced',
       'intensity.expressive': 'expressive',
@@ -60,12 +60,13 @@ window.__ModuleLoader__.load({
       return payload
     }
 
-    async function writeState(sessionId, enabled, fetchImpl) {
+    async function writeState(sessionId, enabled, fetchImpl, signal) {
       if (typeof sessionId !== 'string' || sessionId.length === 0) throw new TypeError('session id is required')
       if (typeof enabled !== 'boolean') throw new TypeError('enabled must be boolean')
       const request = fetchImpl || fetch
       const response = await request(ROUTE, {
         method: 'POST',
+        signal,
         headers: { accept: 'application/json', 'content-type': 'application/json' },
         credentials: 'same-origin',
         cache: 'no-store',
@@ -79,6 +80,26 @@ window.__ModuleLoader__.load({
         throw new Error('state route rejected the change')
       }
       return payload
+    }
+
+    async function withTimeout(operation, timeoutMs) {
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), timeoutMs)
+      try {
+        return await operation(controller.signal)
+      } finally {
+        clearTimeout(timer)
+      }
+    }
+
+    async function writeAndConfirm(sessionId, enabled, fetchImpl, timeoutMs = 5000) {
+      try {
+        return await withTimeout(signal => writeState(sessionId, enabled, fetchImpl, signal), timeoutMs)
+      } catch {
+        // The server may have committed before the response was lost.
+        const actual = await withTimeout(signal => readState(sessionId, fetchImpl, signal), timeoutMs)
+        return { ...actual, writeError: actual.enabled !== enabled }
+      }
     }
 
     const SPECTRUM_BARS = [
@@ -176,13 +197,11 @@ window.__ModuleLoader__.load({
           setState((previous) => previous && previous.sessionId === sessionId
             ? Object.assign({}, previous, { enabled: next, writeError: false })
             : previous)
-          writeState(sessionId, next, fetchImpl)
+          writeAndConfirm(sessionId, next, fetchImpl)
             .then((payload) => { if (alive.current && generation.current === my) setState(payload) })
             .catch(() => {
               if (alive.current && generation.current === my) {
-                setState((previous) => previous && previous.sessionId === sessionId
-                  ? Object.assign({}, previous, { enabled: !next, writeError: true })
-                  : previous)
+                setState({ sessionId, error: true })
               }
             })
             .then(() => { if (alive.current && generation.current === my) setBusy(false) })
@@ -248,7 +267,7 @@ window.__ModuleLoader__.load({
           order: 45,
         }, WarmCollabSwitch))
       },
-      __test: { readState, writeState, makeSwitch, zh, en, NS, ROUTE },
+      __test: { readState, writeState, writeAndConfirm, makeSwitch, zh, en, NS, ROUTE },
     }
   },
 })

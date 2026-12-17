@@ -6,8 +6,8 @@
 
 - `index.js` 在 `systemPrompt.section()` 注册 `warm-collab:style`，顺序 10220，位于部署人设之后。回调只对带会话 ID 的请求求值；关闭或没有会话时返回空字符串，不占任何常驻提示。
 - `lib/prompt.js` 三档共享同一套诚实、安全、交付物护栏，仅调整温暖、幽默、生机与观点表达的强度。
-- `lib/state.js` 按会话保存非默认开关（等于默认值的显式记录会省略），写入时加跨进程文件锁、先写临时文件再原子替换；损坏/未知版本文件回退默认值，并在下次写入前保留 `.corrupt-<时间>` 副本；不可读文件会拒绝覆盖。
-- `client.js` 通过 `conversation.input.left` 槽渲染 24×24 开关，使用 `--dsw-alias-*` 主题令牌与本地化文案。读取中显示 `aria-busy` 占位，读取失败显示可点击重试的错误态；写入失败回滚原状态并给出 live status；旧会话的迟到响应按请求代次忽略。
+- `lib/state.js` 保留每次显式选择，未设置的会话继承默认值。读取按文件标识、大小和纳秒时间戳缓存。读取异常时 GET 返回 503，提示词沿用缓存中的明确选择，未知时暂停注入。写入异步等待跨进程锁，持锁期间重新读取并原子替换。不可读时拒绝写入，损坏或未知版本须先成功备份到 `.corrupt-<时间>`。
+- `client.js` 通过 `conversation.input.left` 槽渲染 24×24 开关，使用 `--dsw-alias-*` 主题令牌与本地化文案。读取中显示 `aria-busy` 占位，读取失败显示可点击重试的错误态；写入失败或超时后重新读取状态，读写分别限时 5 秒；旧会话的迟到响应按请求代次忽略。
 - 路由 `/dsh-warm-collab/state` 默认沿用 WebServer `required` 鉴权，并额外检查 loopback 来源、Host、Origin、Sec-Fetch-Site、方法、Content-Type 和 8 KiB body 上限。重定向或跨站页面不能替用户切换。
 
 ## 提示设计取舍

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Summarize a generation file and every judge-*.json beside it.
 // Usage: node eval/summarize.mjs eval/results/<run> [--out summary.md]
+import { median } from './stats.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -48,7 +49,6 @@ for (const pair of byId.values()) {
   }
 }
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length
-const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]
 add('## Efficiency and cost')
 add('')
 add('| Metric | baseline | treatment | delta |')
