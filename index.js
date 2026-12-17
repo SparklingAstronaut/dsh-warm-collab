@@ -1,7 +1,7 @@
 import {
+  INTENSITIES,
   SECTION_NAME,
   STYLE_ORDER,
-  normalizeIntensity,
   renderPrompt,
 } from './lib/prompt.js'
 import { createStore, resolveStatePath, validSessionId } from './lib/state.js'
@@ -48,14 +48,17 @@ function sendJson(res, status, payload) {
 
 function isLoopbackAddress(value) {
   const raw = String(value || '').trim().toLowerCase()
-  if (!raw) return true
+  if (!raw) return false
   if (raw === '::1' || raw === 'localhost') return true
-  const mapped = raw.startsWith('::ffff:') ? raw.slice(7) : raw
-  return mapped.startsWith('127.') || mapped.startsWith('7f00:')
+  if (raw.startsWith('::ffff:')) {
+    const mapped = raw.slice(7)
+    return mapped.startsWith('127.') || /^7f00:[0-9a-f]{1,4}$/.test(mapped)
+  }
+  return raw.startsWith('127.')
 }
 
 function allowedHost(host) {
-  if (typeof host !== 'string' || host.length === 0) return true
+  if (typeof host !== 'string' || host.length === 0) return false
   try {
     const hostname = new URL(`http://${host}`).hostname.toLowerCase()
     return hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '[::1]' || hostname === '::1'
@@ -66,20 +69,21 @@ function allowedHost(host) {
 
 function isAllowedRequest(req) {
   const remote = req?.socket?.remoteAddress
-  if (remote && !isLoopbackAddress(remote)) return false
+  if (!isLoopbackAddress(remote)) return false
   const headers = req?.headers ?? {}
   const host = headers.host
   if (!allowedHost(host)) return false
   const origin = headers.origin
   if (typeof origin === 'string' && origin.length > 0) {
     try {
-      if (new URL(origin).host.toLowerCase() !== String(host || '').toLowerCase()) return false
+      const scheme = req?.socket?.encrypted ? 'https:' : 'http:'
+      if (new URL(origin).origin !== new URL(`${scheme}//${host}`).origin) return false
     } catch {
       return false
     }
   }
   const site = headers['sec-fetch-site']
-  if (typeof site === 'string' && site.length > 0 && !['same-origin', 'same-site', 'none'].includes(site.toLowerCase())) return false
+  if (typeof site === 'string' && site.length > 0 && !['same-origin', 'none'].includes(site.toLowerCase())) return false
   return true
 }
 
@@ -101,8 +105,12 @@ async function readBody(req, limit = MAX_BODY_BYTES) {
 }
 
 export function apply(ctx, config = {}) {
-  const defaultOn = config?.defaultOn !== false
-  const intensity = normalizeIntensity(config?.intensity)
+  if (config === null || typeof config !== 'object' || Array.isArray(config)) throw new TypeError('warm-collab config must be an object')
+  if (config.defaultOn !== undefined && typeof config.defaultOn !== 'boolean') throw new TypeError('defaultOn must be boolean')
+  if (config.intensity !== undefined && !INTENSITIES.includes(config.intensity)) throw new TypeError('intensity is invalid')
+  if (config.stateFile !== undefined && (typeof config.stateFile !== 'string' || config.stateFile.length === 0)) throw new TypeError('stateFile must be a non-empty string')
+  const defaultOn = config.defaultOn !== false
+  const intensity = config.intensity || 'balanced'
   const stateFile = typeof config?.stateFile === 'string' && config.stateFile.length > 0
     ? config.stateFile
     : resolveStatePath(process.env)
@@ -199,4 +207,3 @@ export function apply(ctx, config = {}) {
     }), 'warm-collab: state route')
   })
 }
-

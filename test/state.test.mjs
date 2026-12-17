@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { spawn } from 'node:child_process'
 import {
   STATE_VERSION,
   createStore,
@@ -45,8 +46,8 @@ test('toggle is isolated per session, persistent and reloads from disk', (t) => 
   assert.equal(reloaded.getEnabled('session-new'), true)
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'))
   assert.equal(doc.version, STATE_VERSION)
-  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-a', 'session-b'])
-  assert.equal(typeof doc.sessions['session-a'].updatedAt, 'number')
+  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-b'])
+  assert.equal(typeof doc.sessions['session-b'].updatedAt, 'number')
 })
 
 test('defaultOff stores an explicit opt-in for one session only', (t) => {
@@ -113,17 +114,87 @@ test('malformed entries and legacy boolean values are normalized on read', (t) =
   assert.equal(store.getEnabled('bad id'), true)
 })
 
-test('state stays bounded by pruning the oldest sessions', (t) => {
+test('default-equivalent entries are omitted and non-default preferences are never evicted', (t) => {
   const { dir, file } = tempFile()
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   let now = 100
-  const store = createStore({ filePath: file, defaultOn: true, maxSessions: 2, now: () => now++ })
-  store.setEnabled('session-a', false)
-  store.setEnabled('session-b', false)
-  store.setEnabled('session-c', false)
+  const store = createStore({ filePath: file, defaultOn: true, now: () => now++ })
+  for (const id of ['session-a', 'session-b', 'session-c', 'session-d']) store.setEnabled(id, false)
+  store.setEnabled('session-b', true) // back to default: no need to persist
+  assert.equal(store.getEnabled('session-b'), true)
   const doc = readStateFile(file)
-  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-b', 'session-c'])
+  assert.deepEqual(Object.keys(doc.sessions).sort(), ['session-a', 'session-c', 'session-d'])
+  assert.equal(doc.sessions['session-b'], undefined)
+  // A later default change must not be able to flip an explicit saved preference.
+  const asDefaultOff = createStore({ filePath: file, defaultOn: false })
+  assert.equal(asDefaultOff.getEnabled('session-a'), false)
+  assert.equal(asDefaultOff.getEnabled('session-b'), false)
+})
+
+test('state with an unknown schema version is backed up before writing', (t) => {
+  const { dir, file } = tempFile()
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  fs.writeFileSync(file, JSON.stringify({ version: 999, sessions: { 'session-a': { enabled: false, updatedAt: 1 } } }))
+  const store = createStore({ filePath: file, defaultOn: true })
   assert.equal(store.getEnabled('session-a'), true)
+  store.setEnabled('session-b', false)
+  const backups = fs.readdirSync(dir).filter((name) => name.includes('.corrupt-'))
+  assert.equal(backups.length, 1)
+  assert.match(fs.readFileSync(path.join(dir, backups[0]), 'utf8'), /"version":999/)
+  assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(file, 'utf8')).sessions), ['session-b'])
+})
+
+test('an unreadable state file is never silently overwritten', (t) => {
+  const { dir, file } = tempFile()
+  t.after(() => {
+    try { fs.chmodSync(file, 0o600) } catch {}
+    fs.rmSync(dir, { recursive: true, force: true })
+  })
+  const original = JSON.stringify({ version: 1, sessions: { 'session-a': { enabled: false, updatedAt: 1 } } })
+  fs.writeFileSync(file, original)
+  fs.chmodSync(file, 0o000)
+  const store = createStore({ filePath: file, defaultOn: true })
+  assert.throws(() => store.setEnabled('session-b', false), /not readable/i)
+  fs.chmodSync(file, 0o600)
+  assert.equal(fs.readFileSync(file, 'utf8'), original)
+  assert.equal(fs.readdirSync(dir).filter((name) => name.includes('.corrupt-')).length, 0)
+})
+
+test('two processes sharing the state file do not lose each other\'s updates', async (t) => {
+  const { dir, file } = tempFile()
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const stateUrl = new URL('../lib/state.js', import.meta.url).href
+  const script = `
+    import fs from 'node:fs';
+    import { createStore } from ${JSON.stringify(stateUrl)};
+    const { STATE_FILE, SESSION_ID, GO_FILE, READY_FILE } = process.env;
+    fs.writeFileSync(READY_FILE, 'ready');
+    while (!fs.existsSync(GO_FILE)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
+    createStore({ filePath: STATE_FILE, defaultOn: true }).setEnabled(SESSION_ID, false);
+  `
+  const children = ['session-a', 'session-b'].map((id) => {
+    const ready = path.join(dir, `${id}.ready`)
+    const child = spawn(process.execPath, ['--input-type=module', '-e', script], {
+      env: { ...process.env, STATE_FILE: file, SESSION_ID: id, GO_FILE: path.join(dir, 'go'), READY_FILE: ready },
+      stdio: ['ignore', 'ignore', 'pipe'],
+    })
+    t.after(() => { try { child.kill('SIGKILL') } catch {} })
+    return { child, ready }
+  })
+  const deadline = Date.now() + 5000
+  while (!children.every(({ ready }) => fs.existsSync(ready))) {
+    if (Date.now() > deadline) throw new Error('children did not reach the barrier')
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  }
+  fs.writeFileSync(path.join(dir, 'go'), 'go')
+  const codes = await Promise.all(children.map(({ child }) => new Promise((resolve, reject) => {
+    child.on('error', reject)
+    child.on('exit', (code) => resolve(code))
+  })))
+  assert.deepEqual(codes, [0, 0])
+  const doc = readStateFile(file)
+  assert.equal(doc.sessions['session-a']?.enabled, false)
+  assert.equal(doc.sessions['session-b']?.enabled, false)
 })
 
 test('resolveStatePath is stable under DSH_HOME across profile-launched environments', () => {

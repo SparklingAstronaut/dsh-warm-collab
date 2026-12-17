@@ -10,8 +10,14 @@ window.__ModuleLoader__.load({
       label: '暖流',
       'title.on': '暖流已开启 · 点击关闭',
       'title.off': '暖流已关闭 · 点击开启',
+      'title.loading': '暖流正在读取当前会话状态…',
+      'title.error': '暖流状态读取失败 · 点击重试',
+      'title.writeError': '切换失败，已恢复原状态 · 可再次点击重试',
       'aria.on': '暖流协作风格：已开启',
       'aria.off': '暖流协作风格：已关闭',
+      'aria.loading': '暖流协作风格：正在读取',
+      'aria.error': '暖流协作风格：状态读取失败，点击重试',
+      'status.writeError': '暖流切换失败，已恢复原状态',
       'intensity.gentle': '轻暖档',
       'intensity.balanced': '平衡档',
       'intensity.expressive': '生动档',
@@ -21,14 +27,20 @@ window.__ModuleLoader__.load({
       label: 'Warm Collab',
       'title.on': 'Warm Collab is on · click to turn off',
       'title.off': 'Warm Collab is off · click to turn on',
+      'title.loading': 'Warm Collab is reading this session…',
+      'title.error': 'Warm Collab could not read its state · click to retry',
+      'title.writeError': 'Switch failed; the previous state was restored · click to retry',
       'aria.on': 'Warm collaboration style: on',
       'aria.off': 'Warm collaboration style: off',
+      'aria.loading': 'Warm collaboration style: loading',
+      'aria.error': 'Warm collaboration style: could not read state, click to retry',
+      'status.writeError': 'Warm Collab switch failed; the previous state was restored',
       'intensity.gentle': 'gentle',
       'intensity.balanced': 'balanced',
       'intensity.expressive': 'expressive',
     }
 
-    async function readState(sessionId, fetchImpl) {
+    async function readState(sessionId, fetchImpl, signal) {
       if (typeof sessionId !== 'string' || sessionId.length === 0) throw new TypeError('session id is required')
       const request = fetchImpl || fetch
       const response = await request(ROUTE + '?sessionId=' + encodeURIComponent(sessionId), {
@@ -36,6 +48,7 @@ window.__ModuleLoader__.load({
         headers: { accept: 'application/json' },
         credentials: 'same-origin',
         cache: 'no-store',
+        signal,
       })
       if (!response || !response.ok) {
         throw new Error('state request failed: ' + (response && response.status ? response.status : 'network'))
@@ -70,10 +83,10 @@ window.__ModuleLoader__.load({
 
     function SunGlyph(props) {
       const active = props.active === true
-      const rays = active ? [
+      const rays = [
         [12, 3.2, 12, 5.1], [12, 18.9, 12, 20.8], [3.2, 12, 5.1, 12], [18.9, 12, 20.8, 12],
         [5.8, 5.8, 7.1, 7.1], [16.9, 16.9, 18.2, 18.2], [18.2, 5.8, 16.9, 7.1], [7.1, 16.9, 5.8, 18.2],
-      ] : []
+      ]
       return h('svg', {
         viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor',
         strokeWidth: active ? 1.9 : 1.6, strokeLinecap: 'round', strokeLinejoin: 'round',
@@ -85,7 +98,7 @@ window.__ModuleLoader__.load({
       ...rays.map((r, index) => h('line', { key: index, x1: r[0], y1: r[1], x2: r[2], y2: r[3] })))
     }
 
-    function makeSwitch(t) {
+    function makeSwitch(t, fetchImpl) {
       return function WarmCollabSwitch(props) {
         const sessionId = props.sessionId
         const statePair = React.useState(null)
@@ -97,60 +110,92 @@ window.__ModuleLoader__.load({
         const hoverPair = React.useState(false)
         const hover = hoverPair[0]
         const setHover = hoverPair[1]
-        const focusPair = React.useState(false)
-        const focused = focusPair[0]
-        const setFocused = focusPair[1]
+        const reloadPair = React.useState(0)
+        const reloadNonce = reloadPair[0]
+        const setReloadNonce = reloadPair[1]
         const alive = React.useRef(true)
+        const generation = React.useRef(0)
 
         React.useEffect(() => {
           alive.current = true
-          return () => { alive.current = false }
+          return () => {
+            alive.current = false
+            generation.current += 1
+          }
         }, [])
 
         React.useEffect(() => {
+          const my = ++generation.current
+          setBusy(false)
           if (typeof sessionId !== 'string' || sessionId.length === 0) {
             setState(null)
             return undefined
           }
-          let cancelled = false
-          setState(null)
-          readState(sessionId)
-            .then((payload) => { if (!cancelled && alive.current) setState(payload) })
-            .catch(() => { if (!cancelled && alive.current) setState(null) })
-          return () => { cancelled = true }
-        }, [sessionId])
+          setState({ sessionId, loading: true })
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : undefined
+          const timer = controller ? setTimeout(() => controller.abort(), 5000) : undefined
+          readState(sessionId, fetchImpl, controller && controller.signal)
+            .then((payload) => { if (alive.current && generation.current === my) setState(payload) })
+            .catch(() => { if (alive.current && generation.current === my) setState({ sessionId, error: true }) })
+            .finally(() => { if (timer) clearTimeout(timer) })
+          return () => {
+            if (timer) clearTimeout(timer)
+            if (controller) controller.abort()
+          }
+        }, [sessionId, reloadNonce])
 
-        if (!state || state.sessionId !== sessionId) return null
+        if (typeof sessionId !== 'string' || sessionId.length === 0) return null
 
-        const active = state.enabled === true
-        const intensity = typeof state.intensity === 'string' ? state.intensity : 'balanced'
-        const title = t(active ? 'title.on' : 'title.off') + ' · ' + t('intensity.' + intensity)
+        const mine = state && state.sessionId === sessionId ? state : null
+        const loading = !mine || mine.loading === true
+        const loaded = !!mine && typeof mine.enabled === 'boolean'
+        const failed = !!mine && mine.error === true
+        const active = loaded && mine.enabled === true
+        const writeError = loaded && mine.writeError === true
+        const intensity = loaded && typeof mine.intensity === 'string' ? mine.intensity : 'balanced'
+        const title = loading
+          ? t('title.loading')
+          : failed
+            ? t('title.error')
+            : writeError
+              ? t('title.writeError')
+              : t(active ? 'title.on' : 'title.off') + ' · ' + t('intensity.' + intensity)
+        const ariaLabel = loading ? t('aria.loading') : failed ? t('aria.error') : t(active ? 'aria.on' : 'aria.off')
         const toggle = () => {
           if (busy) return
+          if (!loaded) {
+            if (failed) setReloadNonce((value) => value + 1)
+            return
+          }
+          const my = generation.current
           const next = !active
           setBusy(true)
-          setState((previous) => previous ? Object.assign({}, previous, { enabled: next }) : previous)
-          writeState(sessionId, next)
-            .then((payload) => { if (alive.current) setState(payload) })
+          setState((previous) => previous && previous.sessionId === sessionId
+            ? Object.assign({}, previous, { enabled: next, writeError: false })
+            : previous)
+          writeState(sessionId, next, fetchImpl)
+            .then((payload) => { if (alive.current && generation.current === my) setState(payload) })
             .catch(() => {
-              if (alive.current) setState((previous) => previous ? Object.assign({}, previous, { enabled: !next }) : previous)
+              if (alive.current && generation.current === my) {
+                setState((previous) => previous && previous.sessionId === sessionId
+                  ? Object.assign({}, previous, { enabled: !next, writeError: true })
+                  : previous)
+              }
             })
-            .then(() => { if (alive.current) setBusy(false) })
+            .then(() => { if (alive.current && generation.current === my) setBusy(false) })
         }
 
         return h('button', {
           type: 'button',
           role: 'switch',
-          'aria-checked': active,
-          'aria-label': t(active ? 'aria.on' : 'aria.off'),
-          'aria-busy': busy,
+          'aria-checked': loaded ? active : false,
+          'aria-label': ariaLabel,
+          'aria-busy': loading || busy,
+          'aria-disabled': loading || busy ? true : undefined,
           title,
-          disabled: busy,
           onClick: toggle,
           onMouseEnter: () => setHover(true),
           onMouseLeave: () => setHover(false),
-          onFocus: () => setFocused(true),
-          onBlur: () => setFocused(false),
           style: {
             flex: 'none',
             display: 'inline-flex',
@@ -162,19 +207,22 @@ window.__ModuleLoader__.load({
             margin: '0',
             border: '0',
             borderRadius: '6px',
-            background: hover ? 'var(--dsw-alias-bg-layer-2)' : 'transparent',
-            color: active ? 'var(--dsw-alias-brand-primary)' : 'var(--dsw-alias-label-secondary)',
-            cursor: busy ? 'default' : 'pointer',
-            opacity: busy ? 0.65 : 1,
+            background: hover && !loading && !busy ? 'color-mix(in srgb, var(--dsw-alias-label-primary) 12%, transparent)' : 'transparent',
+            color: failed ? 'var(--dsw-alias-state-error-primary)' : active ? 'var(--dsw-alias-brand-primary)' : 'var(--dsw-alias-label-secondary)',
+            cursor: busy || loading ? 'default' : 'pointer',
+            opacity: loading ? 0.55 : busy ? 0.65 : 1,
             transition: 'background .15s ease, color .15s ease, opacity .15s ease',
-            outline: focused ? '2px solid var(--dsw-alias-brand-primary)' : 'none',
-            outlineOffset: '-2px',
             userSelect: 'none',
             WebkitTapHighlightColor: 'transparent',
             appearance: 'none',
             lineHeight: '0',
           },
-        }, h(SunGlyph, { active }))
+        }, h(SunGlyph, { active }),
+        h('span', {
+          role: 'status',
+          'aria-live': 'polite',
+          style: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' },
+        }, writeError ? t('status.writeError') : ''))
       }
     }
 
@@ -196,8 +244,7 @@ window.__ModuleLoader__.load({
           order: 45,
         }, WarmCollabSwitch))
       },
-      __test: { readState, writeState, zh, en, NS, ROUTE },
+      __test: { readState, writeState, makeSwitch, zh, en, NS, ROUTE },
     }
   },
 })
-

@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "暖流 · Warm Collab",
-    "description": "A warm collaboration style layer for DeepSeek-V4.1-Flash-1214: warmer, clearer, and livelier while guarding facts, code, tools, and safety. Click the sun icon at the left of the composer toolbar to toggle it for the current session. It is on by default at balanced strength and only affects conversational explanations, not tool calls or deliverables."
+    "description": "An inference-time expression preference for DeepSeek-V4.1-Flash-1214: aimed at warmer, clearer, livelier conversation while asking the model to prioritize facts, code, tools, and safety. Click the sun icon at the left of the composer toolbar to toggle the current session; it starts on at balanced strength. It does not change model weights, tools, or permissions and does not guarantee the same effect on every task."
   }
 }
-

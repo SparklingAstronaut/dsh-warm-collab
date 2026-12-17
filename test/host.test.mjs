@@ -42,13 +42,16 @@ function makeHost({ stateFile, config = {} } = {}) {
   return { sections, routes, route: routes.get(ROUTE_STATE), disposers }
 }
 
-function makeReq({ method = 'GET', url = '/', headers = {}, body } = {}) {
+function makeReq({
+  method = 'GET', url = '/', headers = {}, body,
+  remoteAddress = '127.0.0.1', host = '127.0.0.1:64892', encrypted = false,
+} = {}) {
   const chunks = body === undefined ? [] : [Buffer.from(typeof body === 'string' ? body : JSON.stringify(body))]
   const stream = Readable.from(chunks)
   stream.method = method
   stream.url = url
-  stream.headers = { host: '127.0.0.1:64892', ...headers }
-  stream.socket = { remoteAddress: '127.0.0.1' }
+  stream.headers = { ...(host === null ? {} : { host }), ...headers }
+  stream.socket = remoteAddress === null ? {} : { remoteAddress, encrypted }
   return stream
 }
 
@@ -63,9 +66,9 @@ function makeRes() {
   }
 }
 
-async function call(route, { method = 'GET', url = '/', headers = {}, body } = {}) {
+async function call(route, options = {}) {
   const res = makeRes()
-  await route.handler(makeReq({ method, url, headers, body }), res)
+  await route.handler(makeReq(options), res)
   let json
   try { json = JSON.parse(res.body) } catch { json = undefined }
   return { status: res.statusCode, headers: res.headers, json, raw: res.body }
@@ -81,6 +84,13 @@ test('host exports the expected plugin identity and required service', () => {
   assert.equal(name, 'warm-collab')
   assert.deepEqual(inject, ['systemPrompt'])
   assert.equal(ROUTE_STATE, '/dsh-warm-collab/state')
+})
+
+test('invalid configuration is rejected instead of silently changing behavior', (t) => {
+  const file = tempState(t)
+  assert.throws(() => makeHost({ stateFile: file, config: { defaultOn: 'false' } }), /defaultOn must be boolean/i)
+  assert.throws(() => makeHost({ stateFile: file, config: { intensity: 'extreme' } }), /intensity.*invalid/i)
+  assert.equal(fs.existsSync(file), false)
 })
 
 test('host registers one late, literal, non-complete prompt section with retirement text', (t) => {
@@ -167,6 +177,20 @@ test('route rejects cross-origin, non-loopback, malformed and oversized requests
 
   r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, headers: { 'sec-fetch-site': 'cross-site' } })
   assert.equal(r.status, 403)
+  r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, headers: { 'sec-fetch-site': 'same-site' } })
+  assert.equal(r.status, 403)
+  r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, remoteAddress: '10.0.0.7' })
+  assert.equal(r.status, 403)
+  r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, remoteAddress: '7f00:1::1' })
+  assert.equal(r.status, 403)
+  r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, remoteAddress: null })
+  assert.equal(r.status, 403)
+  r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, host: null })
+  assert.equal(r.status, 403)
+  r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, headers: { origin: 'https://127.0.0.1:64892' } })
+  assert.equal(r.status, 403)
+  r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=session-a`, encrypted: true, headers: { origin: 'https://127.0.0.1:64892' } })
+  assert.equal(r.status, 200)
 
   r = await call(host.route, { url: `${ROUTE_STATE}?sessionId=${'x'.repeat(201)}` })
   assert.equal(r.status, 400)
