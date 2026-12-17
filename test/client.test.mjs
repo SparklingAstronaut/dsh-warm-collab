@@ -115,7 +115,10 @@ test('switch uses the chosen 2A spectrum-bars glyph instead of a sun', () => {
   for (const color of ['#FF6F70', '#FFAD76', '#B696FF']) {
     assert.ok(CLIENT_SOURCE.includes(color), `missing 2A spectrum colour ${color}`)
   }
-  assert.match(CLIENT_SOURCE, /rotate\(-9 12 12\)/, 'switch bars should be tilted like the plugin icon')
+  assert.doesNotMatch(CLIENT_SOURCE, /rotate\(/, 'switch bars should be upright')
+  const barSizes = [...CLIENT_SOURCE.matchAll(/width: ([\d.]+), height: [\d.]+, rx: ([\d.]+), color:/g)]
+    .map((match) => [Number(match[1]), Number(match[2])])
+  assert.deepEqual(barSizes, [[3.4, 1.7], [3.4, 1.7], [3.4, 1.7]], 'all three bars should be thicker')
   assert.match(CLIENT_SOURCE, /marginLeft:\s*'-8px'/, 'switch should sit closer to the full-access control')
   assert.doesNotMatch(CLIENT_SOURCE, /SunGlyph|太阳/)
   for (const file of ['../README.md', '../locale/zh.json', '../locale/en.json']) {

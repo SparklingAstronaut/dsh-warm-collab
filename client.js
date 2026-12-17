@@ -82,9 +82,9 @@ window.__ModuleLoader__.load({
     }
 
     const SPECTRUM_BARS = [
-      { x: 5.9, y: 11, width: 2.9, height: 7, rx: 1.45, color: '#FF6F70' },
-      { x: 10.55, y: 5.8, width: 2.9, height: 12.6, rx: 1.45, color: '#FFAD76' },
-      { x: 15.2, y: 9.3, width: 2.9, height: 9.3, rx: 1.45, color: '#B696FF' },
+      { x: 5.65, y: 11, width: 3.4, height: 7, rx: 1.7, color: '#FF6F70' },
+      { x: 10.3, y: 5.8, width: 3.4, height: 12.6, rx: 1.7, color: '#FFAD76' },
+      { x: 14.95, y: 9.3, width: 3.4, height: 9.3, rx: 1.7, color: '#B696FF' },
     ]
 
     function SpectrumGlyph(props) {
@@ -93,13 +93,12 @@ window.__ModuleLoader__.load({
         viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none',
         'aria-hidden': 'true', focusable: 'false', style: { display: 'block', overflow: 'visible' },
       },
-      h('g', { transform: 'rotate(-9 12 12)' },
-        ...SPECTRUM_BARS.map((bar, index) => h('rect', {
-          key: index, x: bar.x, y: bar.y, width: bar.width, height: bar.height, rx: bar.rx,
-          fill: active ? bar.color : 'none',
-          stroke: active ? 'none' : 'currentColor',
-          strokeWidth: active ? 0 : 1.3,
-        }))))
+      ...SPECTRUM_BARS.map((bar, index) => h('rect', {
+        key: index, x: bar.x, y: bar.y, width: bar.width, height: bar.height, rx: bar.rx,
+        fill: active ? bar.color : 'none',
+        stroke: active ? 'none' : 'currentColor',
+        strokeWidth: active ? 0 : 1.3,
+      })))
     }
 
     function makeSwitch(t, fetchImpl) {
