@@ -82,9 +82,9 @@ window.__ModuleLoader__.load({
     }
 
     const SPECTRUM_BARS = [
-      { x: 5.65, y: 11, width: 3.4, height: 7, rx: 1.7, color: '#FF6F70' },
-      { x: 10.3, y: 5.8, width: 3.4, height: 12.6, rx: 1.7, color: '#FFAD76' },
-      { x: 14.95, y: 9.3, width: 3.4, height: 9.3, rx: 1.7, color: '#B696FF' },
+      { x: 5.65, y: 11, width: 3.4, height: 7, rx: 1.7, color: '#FF6B5E' },
+      { x: 10.3, y: 5.8, width: 3.4, height: 12.6, rx: 1.7, color: '#FFA45F' },
+      { x: 14.95, y: 9.3, width: 3.4, height: 9.3, rx: 1.7, color: '#FFC857' },
     ]
 
     function SpectrumGlyph(props) {

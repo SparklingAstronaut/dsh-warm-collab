@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
-  <defs><linearGradient id="bar1" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#FF6F70"/><stop offset="1" stop-color="#FF6F70" stop-opacity=".72"/></linearGradient><linearGradient id="bar2" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#FFAD76"/><stop offset="1" stop-color="#FFAD76" stop-opacity=".72"/></linearGradient><linearGradient id="bar3" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#B696FF"/><stop offset="1" stop-color="#B696FF" stop-opacity=".72"/></linearGradient></defs>
+  <defs><linearGradient id="bar1" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#FF6B5E"/><stop offset="1" stop-color="#FF6B5E" stop-opacity=".72"/></linearGradient><linearGradient id="bar2" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#FFA45F"/><stop offset="1" stop-color="#FFA45F" stop-opacity=".72"/></linearGradient><linearGradient id="bar3" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FFC857" stop-opacity=".72"/></linearGradient></defs>
   <g transform="rotate(-9 18 18)">
     <rect x="6.1" y="10.2" width="6.4" height="17.8" rx="3.2" fill="url(#bar1)"/>
     <rect x="15" y="5.2" width="6.8" height="25.6" rx="3.4" fill="url(#bar2)"/>

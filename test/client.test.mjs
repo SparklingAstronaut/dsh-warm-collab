@@ -112,9 +112,10 @@ test('client source stays self-contained and theme-token based', () => {
 
 test('switch uses the chosen 2A spectrum-bars glyph instead of a sun', () => {
   assert.match(CLIENT_SOURCE, /SpectrumGlyph/)
-  for (const color of ['#FF6F70', '#FFAD76', '#B696FF']) {
+  for (const color of ['#FF6B5E', '#FFA45F', '#FFC857']) {
     assert.ok(CLIENT_SOURCE.includes(color), `missing 2A spectrum colour ${color}`)
   }
+  assert.ok(!CLIENT_SOURCE.includes('#B696FF'), 'the cool violet should have been warmed away')
   assert.doesNotMatch(CLIENT_SOURCE, /rotate\(/, 'switch bars should be upright')
   const barSizes = [...CLIENT_SOURCE.matchAll(/width: ([\d.]+), height: [\d.]+, rx: ([\d.]+), color:/g)]
     .map((match) => [Number(match[1]), Number(match[2])])
