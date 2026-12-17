@@ -93,12 +93,13 @@ window.__ModuleLoader__.load({
         viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none',
         'aria-hidden': 'true', focusable: 'false', style: { display: 'block', overflow: 'visible' },
       },
-      ...SPECTRUM_BARS.map((bar, index) => h('rect', {
-        key: index, x: bar.x, y: bar.y, width: bar.width, height: bar.height, rx: bar.rx,
-        fill: active ? bar.color : 'none',
-        stroke: active ? 'none' : 'currentColor',
-        strokeWidth: active ? 0 : 1.3,
-      })))
+      h('g', { transform: 'rotate(-9 12 12)' },
+        ...SPECTRUM_BARS.map((bar, index) => h('rect', {
+          key: index, x: bar.x, y: bar.y, width: bar.width, height: bar.height, rx: bar.rx,
+          fill: active ? bar.color : 'none',
+          stroke: active ? 'none' : 'currentColor',
+          strokeWidth: active ? 0 : 1.3,
+        }))))
     }
 
     function makeSwitch(t, fetchImpl) {
@@ -208,6 +209,7 @@ window.__ModuleLoader__.load({
             height: '24px',
             padding: '0',
             margin: '0',
+            marginLeft: '-8px',
             border: '0',
             borderRadius: '6px',
             background: hover && !loading && !busy ? 'color-mix(in srgb, var(--dsw-alias-label-primary) 12%, transparent)' : 'transparent',
