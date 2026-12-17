@@ -14,8 +14,9 @@
 
 ## 自动化
 
-- `npm test`：**37 tests, 37 pass, 0 fail, exit 0**（2026-12-17 图标更新后重跑）。
-- 覆盖：三档提示/长度/安全护栏；状态默认、隔离、持久化、损坏恢复、未知版本备份、不可读文件保护、双进程并发、默认等价项压缩、路径稳定；Host 注入/关闭、scope、路由方法/Content-Type/body 上限、Origin/Host/loopback/scheme/Sec-Fetch-Site、错误收敛、写失败回滚；Client 模块、locale、slot 注册、同源 fetch、失败拒绝；清单、导出、SVG、文档断言。
+- `npm test`：**46 tests, 46 pass, 0 fail, exit 0**（2026-12-17 发布前复跑）。
+- 覆盖：三档提示/长度/安全护栏；状态默认、隔离、持久化、损坏恢复、未知版本备份、不可读文件保护、双进程并发、锁回收互斥回归、路径稳定；Host 注入/关闭、scope、路由方法/Content-Type/body 上限、Origin/Host/loopback/scheme/Sec-Fetch-Site、错误收敛、写失败后重新读取实际状态；Client 模块、locale、slot 注册、同源 fetch、失败拒绝；清单、导出、SVG、文档断言。
+- 发布前独立复审发现并修复了锁回收的 TOCTOU 竞态：两个进程同时判定同一把过期锁可回收时，慢者会删掉快者刚建的新锁，导致两次写入都成功却静默丢失其一。现在用 `.lock.claim` 互斥回收，并在 `test/state.test.mjs` 固定了双进程回归场景。根因是「检查 → unlink」不是原子操作。
 - 额外：`npm pack --dry-run` 验证打包文件列表；`xmllint --noout icon.svg` 通过；`node --check` 所有 JS 通过；`git diff --check` 干净。
 
 ## 真实模型行为评估

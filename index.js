@@ -136,7 +136,7 @@ export function apply(ctx, config = {}) {
       try {
         return store.getEnabled(sessionId) ? styleText : ''
       } catch {
-        return defaultOn ? styleText : ''
+        return ''
       }
     },
   }), 'warm-collab: system prompt section')

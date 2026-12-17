@@ -277,3 +277,30 @@ test('abandoned lock is recovered and release leaves a replacement lock intact',
   await createStore({ filePath: file, fsImpl }).setEnabled('a', true)
   assert.equal(fs.readFileSync(lock, 'utf8'), 'replacement')
 })
+
+test('stale lock reclaim is exclusive and both concurrent writers keep their choice', async t => {
+  const { dir, file } = tempFile()
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  fs.writeFileSync(file + '.lock', '999999')
+  fs.utimesSync(file + '.lock', 1, 1)
+  const childScript = new URL('./lock-race-child.mjs', import.meta.url)
+  const children = ['A', 'B'].map((name) => {
+    const child = spawn(process.execPath, [childScript.pathname], {
+      env: { ...process.env, WARM_LOCK_RACE_CONFIG: JSON.stringify({ dir, name, stateFile: file }) },
+      stdio: ['ignore', 'ignore', 'pipe'],
+    })
+    child.stderr.on('data', () => {})
+    t.after(() => { try { child.kill('SIGKILL') } catch {} })
+    return child
+  })
+  const timer = setTimeout(() => { for (const child of children) child.kill('SIGKILL') }, 15000)
+  t.after(() => clearTimeout(timer))
+  const codes = await Promise.all(children.map((child) => new Promise((resolve, reject) => {
+    child.on('error', reject)
+    child.on('exit', (code) => resolve(code))
+  })))
+  assert.deepEqual(codes, [0, 0])
+  const doc = readStateFile(file)
+  assert.equal(doc.sessions.A?.enabled, false)
+  assert.equal(doc.sessions.B?.enabled, false)
+})

@@ -73,7 +73,7 @@
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop remove dsh-warm-collab
 ```
 
-安装前先备份 profile 的 `package.json`、`cordis.patch.yml`、`pnpm-lock.yaml`。本次在本机留下的备份在 `~/.dsh/profile-backups/desktop-before-warm-collab-20261217-141308`。卸载后插件不再加载；`~/.dsh/warm-collab-state.json` 可保留供重装恢复，也可手动删除。若需恢复安装前状态：完全退出 DSH，把这四个文件抄回 `~/.dsh/profiles/desktop/`，删除 `~/.dsh/warm-collab-state.json`，再启动。
+安装前先备份整个 profile（至少 `package.json`、`cordis.patch.yml`、`pnpm-lock.yaml`；本次备份还含 `cordis.yml` 与 `SHA256SUMS.txt`）。本次在本机留下的备份在 `~/.dsh/profile-backups/desktop-before-warm-collab-20261217-141308`。卸载后插件不再加载；`~/.dsh/warm-collab-state.json` 可保留供重装恢复，也可手动删除。若需恢复安装前状态：完全退出 DSH，把备份里的文件抄回 `~/.dsh/profiles/desktop/`，删除 `~/.dsh/warm-collab-state.json`，再启动。
 
 ### 排查
 
@@ -81,6 +81,7 @@
 - **点了没变**：写入超时（5 秒）或失败后，插件会重新读取实际状态（最多再等 5 秒）。若读取也失败，点击开关重试。
 - **开关显示开启但回答没变**：确认用的是 balanced 档；提示层影响有限，不是所有任务都会出现大幅体感差异。看 `eval/` 的实测范围。
 - **状态文件坏了**：读取异常时沿用最近成功读取的显式选择，无记录则暂停注入。请检查权限或从备份恢复，随后点击重试。若文件损坏，可先移走它再重试。手动删除 `~/.dsh/warm-collab-state.json` 可重置所有会话的显式开关。
+- **状态锁一直超时**：先确认没有其他 DSH 进程正在切换状态。若锁确实残留（例如进程在持有锁时被强杀），完全退出 DSH 后删除 `~/.dsh/warm-collab-state.json.lock`，以及可能存在的 `.lock.claim`，再重试；状态文件与会话选择不会受影响。
 
 ## 验证
 
