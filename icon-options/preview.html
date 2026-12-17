@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>暖流 · 图标方案</title>
+<style>
+  :root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 34px 40px 40px; background: #f3f0e9; color: #20242a; }
+  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.5px; }
+  .sub { margin: 0 0 24px; color: #6a6e74; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 1380px; }
+  .card { display: flex; gap: 22px; padding: 22px; background: #fffdf9; border: 1px solid #e4dfd5; border-radius: 18px; box-shadow: 0 2px 3px rgba(20,15,10,.03); }
+  .art { flex: 0 0 142px; height: 174px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; border-radius: 14px; background: #f7f2e8; }
+  .plugin { width: 100px; height: 100px; display: block; }
+  .name { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 6px; }
+  .letter { font-size: 18px; font-weight: 700; color: #b04a16; }
+  .name h2 { display: inline; margin: 0; font-size: 22px; }
+  .en { color: #85878a; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+  .desc { margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: #464c55; }
+  .themes { display: flex; gap: 10px; }
+  .theme { flex: 1; min-width: 0; border-radius: 10px; padding: 10px 10px 9px; border: 1px solid #e5dfd2; }
+  .theme.light { background: #ffffff; color: #343a42; }
+  .theme.dark { background: #23262c; color: #e7e9ed; border-color: #343841; }
+  .theme .label { display: block; font-size: 10px; opacity: .6; margin-bottom: 7px; letter-spacing: .3px; }
+  .row { display: flex; align-items: center; gap: 7px; }
+  .chip { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; }
+  .light .on { color: #2f6feb; }
+  .light .off { color: #8a929e; }
+  .dark .on { color: #9ec1ff; }
+  .dark .off { color: #9ca4b0; }
+  .glyph { display: inline-block; width: 20px; height: 20px; vertical-align: middle; }
+  .ok { font-size: 10px; opacity: .62; margin-left: 1px; }
+  .foot { margin-top: 18px; color: #7c8087; font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="a-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9.4c2.1-3.4 4.3 2.7 6.4 0s4.3 2.7 6.4 0 4.1 2.4 5.2 1.1"/>
+  <path d="M3 15.2c2.1-3.4 4.3 2.7 6.4 0s4.3 2.7 6.4 0 4.1 2.4 5.2 1.1" opacity=".55"/>
+    </symbol>
+    <symbol id="a-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 12.2c2.1-3.4 4.3 2.7 6.4 0s4.3 2.7 6.4 0 4.1 2.4 5.2 1.1"/>
+    </symbol>
+    <symbol id="b-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 11.2h12v4.3a4.5 4.5 0 0 1-4.5 4.5h-3A4.5 4.5 0 0 1 5 15.5v-4.3Z"/>
+  <path d="M17 12.6h1.7a2.8 2.8 0 0 1 0 5.6H17"/>
+  <path d="M8.8 8.3c-1.2-1.5 1.2-2.1 0-3.6M12.8 8.3c-1.2-1.5 1.2-2.1 0-3.6"/>
+  <path d="M4.5 20.3h13" opacity=".6"/>
+    </symbol>
+    <symbol id="b-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 11.2h12v4.3a4.5 4.5 0 0 1-4.5 4.5h-3A4.5 4.5 0 0 1 5 15.5v-4.3Z"/>
+  <path d="M17 12.6h1.7a2.8 2.8 0 0 1 0 5.6H17"/>
+  <path d="M4.5 20.3h13" opacity=".6"/>
+    </symbol>
+    <symbol id="c-on" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 3.8c1.4 3.2 4.4 4.6 4.4 8.4a4.4 4.4 0 1 1-8.8 0c0-1.7.7-2.9 1.8-4 .2 1.1.8 1.9 1.6 2.3-.5-2.3-.1-4.6 1-6.7Z"/>
+  <path d="M12 15.1c.9 1 1.8 1.5 1.8 2.8a1.8 1.8 0 1 1-3.6 0c0-1.3.9-1.8 1.8-2.8Z" fill="#fff" opacity=".9"/>
+    </symbol>
+    <symbol id="c-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3.8c1.4 3.2 4.4 4.6 4.4 8.4a4.4 4.4 0 1 1-8.8 0c0-1.7.7-2.9 1.8-4 .2 1.1.8 1.9 1.6 2.3-.5-2.3-.1-4.6 1-6.7Z"/>
+  <path d="M12 15.1c.9 1 1.8 1.5 1.8 2.8a1.8 1.8 0 1 1-3.6 0c0-1.3.9-1.8 1.8-2.8Z" opacity=".55"/>
+    </symbol>
+    <symbol id="d-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+<path d="M4.2 6.5C4.2 5.1 5.3 4 6.7 4h10.6c1.4 0 2.5 1.1 2.5 2.5v7.3c0 1.4-1.1 2.5-2.5 2.5h-5.2L7.5 19.8v-3.5h-.8c-1.4 0-2.5-1.1-2.5-2.5V6.5Z"/>
+  <path d="M12.6 7.2c.3 1.9 1.5 2.8 3.3 3.2-1.8.4-3 1.3-3.3 3.2-.3-1.9-1.5-2.8-3.3-3.2 1.8-.4 3-1.3 3.3-3.2Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="d-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+<path d="M4.2 6.5C4.2 5.1 5.3 4 6.7 4h10.6c1.4 0 2.5 1.1 2.5 2.5v7.3c0 1.4-1.1 2.5-2.5 2.5h-5.2L7.5 19.8v-3.5h-.8c-1.4 0-2.5-1.1-2.5-2.5V6.5Z"/>
+  <path d="M12.6 7.2c.3 1.9 1.5 2.8 3.3 3.2-1.8.4-3 1.3-3.3 3.2-.3-1.9-1.5-2.8-3.3-3.2 1.8-.4 3-1.3 3.3-3.2Z" opacity=".55"/>
+    </symbol>
+  </svg>
+
+  <h1>暖流 · 换掉太阳的四个选项</h1>
+  <p class="sub">每个方案是一对：左边是插件页图标，右边是输入框开关（实心=开启，淡色/空心=关闭）。开关实际显示约 18px，这里用 20px 展示并附浅/深色底。</p>
+  <div class="grid">
+    <section class="card">
+      <div class="art"><img class="plugin" src="a-plugin.svg" alt="A 暖流波纹图标"><span class="en">A · Current</span></div>
+      <div>
+        <div class="name"><span class="letter">A</span><h2>暖流波纹</h2></div>
+        <p class="desc">两条流动的暖线，把“暖流”画成一阵拂过对话的风。抽象、克制，和名字最贴。</p>
+        <div class="themes">
+          <div class="theme light"><span class="label">浅色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#a-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#a-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+          <div class="theme dark"><span class="label">深色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#a-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#a-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="art"><img class="plugin" src="b-plugin.svg" alt="B 热茶图标"><span class="en">B · Tea</span></div>
+      <div>
+        <div class="name"><span class="letter">B</span><h2>热茶蒸汽</h2></div>
+        <p class="desc">一杯冒着热气的茶，很暖、很日常，像朋友坐下来慢慢说话。比太阳更像“陪伴”。</p>
+        <div class="themes">
+          <div class="theme light"><span class="label">浅色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#b-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#b-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+          <div class="theme dark"><span class="label">深色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#b-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#b-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="art"><img class="plugin" src="c-plugin.svg" alt="C 火苗图标"><span class="en">C · Flame</span></div>
+      <div>
+        <div class="name"><span class="letter">C</span><h2>小火苗</h2></div>
+        <p class="desc">更直接的暖意和一点活力，比太阳少一点“天气”感。开是实心火苗，关是空心轮廓。</p>
+        <div class="themes">
+          <div class="theme light"><span class="label">浅色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#c-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#c-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+          <div class="theme dark"><span class="label">深色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#c-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#c-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="art"><img class="plugin" src="d-plugin.svg" alt="D 对白火花图标"><span class="en">D · Chat spark</span></div>
+      <div>
+        <div class="name"><span class="letter">D</span><h2>对白火花</h2></div>
+        <p class="desc">沿用插件图标里“对话气泡 + 四角星”的识别，开关里就画那颗星。最像助手/风格开关，不换品牌。</p>
+        <div class="themes">
+          <div class="theme light"><span class="label">浅色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#d-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#d-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+          <div class="theme dark"><span class="label">深色 · 开 / 关</span><div class="row"><span class="chip"><svg class="glyph"><use href="#d-on"/></svg></span><span class="chip"><svg class="glyph"><use href="#d-off"/></svg></span><span class="ok">开 / 关</span></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p class="foot">目前没有改已安装插件；选 A / B / C / D 后我再替换图标、重跑图标与测试检查。偏好某个形状但想换配色，也可以直接说。</p>
+</body>
+</html>
