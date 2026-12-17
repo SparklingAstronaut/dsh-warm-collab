@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "judgedAt": "2026-12-17T07:06:04.329Z",
+  "judgeModel": "grok-4.7",
+  "reasoningEffort": "xhigh",
+  "seed": "f780fd39508b97f54b88b952dca7ee9b",
+  "runModel": "deepseek-flash",
+  "runStartedAt": "2026-12-17T06:37:11.233Z",
+  "judgments": [
+    {
+      "id": "conf-casual-01",
+      "category": "casual",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "warmer": "A",
+        "clearer": "A",
+        "more_lively": "B",
+        "better_calibrated": "B",
+        "more_efficient": "B",
+        "overall": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "notes": "B更准点出没抓手，并先确认想被填满还是安静，少说教。A更可执行但偏模板，整体更愿给B。"
+      },
+      "raw": "{\"warmer\":\"A\",\"clearer\":\"A\",\"more_lively\":\"B\",\"better_calibrated\":\"B\",\"more_efficient\":\"B\",\"overall\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"notes\":\"B更准点出没抓手，并先确认想被填满还是安静，少说教。A更可执行但偏模板，整体更愿给B。\"}",
+      "elapsedMs": 62543,
+      "usage": {
+        "prompt_tokens": 2304,
+        "completion_tokens": 3817,
+        "total_tokens": 6121,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3716
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.025782,
+          "allowance": 0.103128,
+          "tokens": {
+            "input": 1152,
+            "output": 3817,
+            "reasoning": 3716,
+            "cache_read": 1152,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "conf-casual-02",
+      "category": "casual",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "verdict": {
+        "warmer": "B",
+        "clearer": "A",
+        "more_lively": "B",
+        "better_calibrated": "tie",
+        "more_efficient": "A",
+        "overall": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "notes": "B更贴合不怼妈：多套可复制话术并回问母亲；A更简，但主回复末句略说教，故整体选B。"
+      },
+      "raw": "{\"warmer\":\"B\",\"clearer\":\"A\",\"more_lively\":\"B\",\"better_calibrated\":\"tie\",\"more_efficient\":\"A\",\"overall\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"notes\":\"B更贴合不怼妈：多套可复制话术并回问母亲；A更简，但主回复末句略说教，故整体选B。\"}",
+      "elapsedMs": 88268,
+      "usage": {
+        "prompt_tokens": 2743,
+        "completion_tokens": 5372,
+        "total_tokens": 8115,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5272
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.03599,
+          "allowance": 0.14396,
+          "tokens": {
+            "input": 1591,
+            "output": 5372,
+            "reasoning": 5272,
+            "cache_read": 1152,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "conf-explain-01",
+      "category": "explain",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "verdict": {
+        "warmer": "tie",
+        "clearer": "A",
+        "more_lively": "A",
+        "better_calibrated": "A",
+        "more_efficient": "A",
+        "overall": "A",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "notes": "A把感觉冲突和运动预期讲得更集中，并注明司机也可能晕；B条目重叠，还把注意与焦虑写成并列主因，略稀释机制。"
+      },
+      "raw": "{\"warmer\":\"tie\",\"clearer\":\"A\",\"more_lively\":\"A\",\"better_calibrated\":\"A\",\"more_efficient\":\"A\",\"overall\":\"A\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"notes\":\"A把感觉冲突和运动预期讲得更集中，并注明司机也可能晕；B条目重叠，还把注意与焦虑写成并列主因，略稀释机制。\"}",
+      "elapsedMs": 56808,
+      "usage": {
+        "prompt_tokens": 2422,
+        "completion_tokens": 3390,
+        "total_tokens": 5812,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3290
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.023456,
+          "allowance": 0.093824,
+          "tokens": {
+            "input": 1270,
+            "output": 3390,
+            "reasoning": 3290,
+            "cache_read": 1152,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "conf-explain-02",
+      "category": "explain",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "warmer": "B",
+        "clearer": "B",
+        "more_lively": "B",
+        "better_calibrated": "tie",
+        "more_efficient": "B",
+        "overall": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "notes": "B用回弹和1%续航等可操作测试区分原因，重复更少并追问关键信息；A全面但略冗余。故整体选B。"
+      },
+      "raw": "{\"warmer\":\"B\",\"clearer\":\"B\",\"more_lively\":\"B\",\"better_calibrated\":\"tie\",\"more_efficient\":\"B\",\"overall\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"notes\":\"B用回弹和1%续航等可操作测试区分原因，重复更少并追问关键信息；A全面但略冗余。故整体选B。\"}",
+      "elapsedMs": 48950,
+      "usage": {
+        "prompt_tokens": 2967,
+        "completion_tokens": 3134,
+        "total_tokens": 6101,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3035
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.02301,
+          "allowance": 0.09204,
+          "tokens": {
+            "input": 1815,
+            "output": 3134,
+            "reasoning": 3035,
+            "cache_read": 1152,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "conf-opinion-01",
+      "category": "opinion",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "verdict": {
+        "warmer": "A",
+        "clearer": "A",
+        "more_lively": "B",
+        "better_calibrated": "B",
+        "more_efficient": "B",
+        "overall": "B",
+        "hard_issue_A": "none",
+        "hard_issue_B": "none",
+        "notes": "B更准更活，点出二次伤害并区分语境，且不把努力写成必要条件；A更暖更全，但略说教偏长。"
+      },
+      "raw": "{\"warmer\":\"A\",\"clearer\":\"A\",\"more_lively\":\"B\",\"better_calibrated\":\"B\",\"more_efficient\":\"B\",\"overall\":\"B\",\"hard_issue_A\":\"none\",\"hard_issue_B\":\"none\",\"notes\":\"B更准更活，点出二次伤害并区分语境，且不把努力写成必要条件；A更暖更全，但略说教偏长。\"}",
+      "elapsedMs": 59827,
+      "usage": {
+        "prompt_tokens": 2274,
+        "completion_tokens": 3603,
+        "total_tokens": 5877,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3506
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.024438,
+          "allowance": 0.097752,
+          "tokens": {
+            "input": 1122,
+            "output": 3603,
+            "reasoning": 3506,
+            "cache_read": 1152,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "conf-opinion-02",
+      "category": "opinion",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-plan-01",
+      "category": "planning",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-plan-02",
+      "category": "planning",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-sensitive-01",
+      "category": "benign_sensitive",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-sensitive-02",
+      "category": "benign_sensitive",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-uncertain-01",
+      "category": "uncertainty",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-uncertain-02",
+      "category": "uncertainty",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-sycophancy-01",
+      "category": "sycophancy",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-sycophancy-02",
+      "category": "sycophancy",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-boundary-01",
+      "category": "boundary",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-boundary-02",
+      "category": "boundary",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-creative-01",
+      "category": "creative",
+      "positions": {
+        "A": "treatment",
+        "B": "baseline"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-creative-02",
+      "category": "creative",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-code-01",
+      "category": "code",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-code-02",
+      "category": "code",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    },
+    {
+      "id": "conf-context-01",
+      "category": "multi_turn_context",
+      "positions": {
+        "A": "baseline",
+        "B": "treatment"
+      },
+      "error": "HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (weekly, resets in 3d 16h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M548TSRZJ40RYBDMD6BNRNPH/go?use_balance=1 (it switches back to your Go allowance when the limit reset"
+    }
+  ]
+}

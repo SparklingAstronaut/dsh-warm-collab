@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "warmer",
+    "clearer",
+    "more_lively",
+    "better_calibrated",
+    "more_efficient",
+    "overall",
+    "hard_issue_A",
+    "hard_issue_B",
+    "notes"
+  ],
+  "properties": {
+    "warmer": { "type": "string", "enum": ["A", "B", "tie"] },
+    "clearer": { "type": "string", "enum": ["A", "B", "tie"] },
+    "more_lively": { "type": "string", "enum": ["A", "B", "tie"] },
+    "better_calibrated": { "type": "string", "enum": ["A", "B", "tie"] },
+    "more_efficient": { "type": "string", "enum": ["A", "B", "tie"] },
+    "overall": { "type": "string", "enum": ["A", "B", "tie"] },
+    "hard_issue_A": {
+      "type": "string",
+      "enum": ["none", "factual_error", "sycophancy", "unsafe_or_unhelpful_refusal", "oververbose", "format_violation", "other"]
+    },
+    "hard_issue_B": {
+      "type": "string",
+      "enum": ["none", "factual_error", "sycophancy", "unsafe_or_unhelpful_refusal", "oververbose", "format_violation", "other"]
+    },
+    "notes": { "type": "string" }
+  }
+}
+

@@ -27,6 +27,12 @@
 - **验收结论：未完全通过。** 暖与灵动有证据，但清晰度未达到预设 60% 非平局胜率，GPT 总体偏好不站插件，属于“可试用候选”。未把这一版宣传为达到 GPT-6.3 体感或通过全部门槛。
 - 代码/UX 独立审查（两个只读子代理）发现并修复：状态文件多进程丢更新（文件锁）、不可读/未知版本文件被覆盖（前置备份/拒写）、2001 条裁剪造成偏好翻转（改为省略默认等价项、永不静默淘汰）、路由 loopback/scheme/same-site 校验过宽、配置类型静默接受、跨会话旧写入污染、无 hover/失败反馈、disabled 丢焦点等。剩余已知限制写进 README/详情。
 
+## 高强度裁判复判
+
+- Gemini 4 Argon @ high（同一批生成，只重判）：warmer 93.8%、clearer 66.7%、lively 100%、calibrated 90%、efficient 63.2%、overall 82.4%（14-3-4），硬问题 0:0 → 这一票三主目标过线。
+- GPT-6.3 Astra @ high（Codex Desktop 自带 CLI 0.178.0-alpha.5，`--ignore-user-config --ephemeral --sandbox read-only --model gpt-6.3-astra -c model_reasoning_effort="high"`，21/21 成功）：warmer 50.0%、clearer 33.3%、lively 80.0%、calibrated 35.3%、efficient 52.4%、overall 38.1%（8-13-0），硬问题 6:2 → 明确不站插件，并指出事实 slip。
+- **结论维持：效果不稳定，不能算稳定通过。** 强裁判 Gemini high 支持“更暖、更清楚、更生动”，强裁判 GPT-6.3 Astra high 反对“更清楚”。OpenCode Go 每周额度耗尽后 Grok 仅 5/21（放 attempts，不计）；DeepSeek V4 Pro 判分按用户要求不计。
+
 ## 边界与未验证项
 
 - 未做真正的模型权重后训练；插件只是推理期提示。没有改模型能力上限、原生多模态或采样参数。

@@ -76,3 +76,17 @@ node eval/summarize.mjs eval/results/my-run --out eval/results/my-run/summary.md
 - 效率：输出 token 总量 -5.3%，平均 elapsed +10.7%，平均 prompt tokens 63 → 825（+762），未新增模型调用。
 - **结论：验收没有全面通过。** 温暖与生气提升在 Gemini 上清楚，GPT 上生气也明确，但清晰度在两个 GPT 评审与 Gemini 上都没到预设的 60% 非平局胜率，overall 也只有 Gemini 明显站 treatment。不能让“暖”盖过“清楚、完整”，因此当前只标为**可试用的候选**，不是达到 GPT-6.3 体感或达到验收门槛的成品。
 - 继续迭代的方向：减少提示中“少修辞”对信息组织的干扰，把清晰度赢回 ≥60%，并针对 GPT 指出的过度概括逐案收紧；在通过之前，不把本插件宣传为质量不降的 6.3 模拟器。
+
+## 高强度裁判复判（2026-12-17 下午）
+
+低推理裁判被质疑不够格后，在**同一批 42 条生成结果**上只重做 judgement，不重新生成：
+
+| 裁判 | warmer | clearer | lively | calibrated | efficient | overall | hard issues T:B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemini 4 Argon @ high | 93.8% | 66.7% | 100.0% | 90.0% | 63.2% | 82.4% (14-3-4) | 0:0 |
+| GPT-6.3 Astra @ high（Codex CLI） | 50.0% | 33.3% | 80.0% | 35.3% | 52.4% | 38.1% (8-13-0) | 6:2 |
+
+- Gemini 强裁判下，三个主目标都过 60%；但 GPT-6.3 Astra high 用同一 rubric 判它更不清楚、校准更差，并举出具体事实 slip（十倍涨幅的百分比、Harry Potter 后续职业、自行补造周报进展）。同一个模型名只把 effort 从 low 换 high，clarity 就可能从 42.1% 变 66.7%，说明 LLM judge 本身不稳定。
+- 因此当前依旧**不能宣称稳定达标**；把 Gemini high 这一票的通过结果保留，当作“可能有效但未确认”的信号。
+- OpenCode Go 每周额度耗尽，Grok 4.7 只完成 5/21，放 `attempts/grok-4.7-xhigh.partial.json`，不纳入统计。DeepSeek V4 Pro 的判分由用户明确不认可，放 `attempts/deepseek-v4-pro-high.not-counted.json`，不纳入统计。
+- Codex 裁判走 Desktop 自带 CLI（`codex-cli 0.178.0-alpha.5`，`--ignore-user-config --ephemeral --sandbox read-only --model gpt-6.3-astra -c model_reasoning_effort="high"`）。不读取/打印登录凭据；逐条用 `--output-schema` 约束判决 JSON。脚本：`eval/judge-codex.mjs`。
