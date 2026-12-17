@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs><linearGradient id="warmGrad" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#FFC17A"/><stop offset="1" stop-color="#FF755F"/></linearGradient><linearGradient id="coolGrad" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#C6B2FF"/><stop offset="1" stop-color="#7468EC"/></linearGradient></defs>
+  <circle cx="9.2" cy="12" r="4.8" fill="url(#warmGrad)"/>
+  <circle cx="14.8" cy="12" r="4.8" fill="url(#coolGrad)" opacity=".82"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs><linearGradient id="warmGrad" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#FFC17A"/><stop offset="1" stop-color="#FF755F"/></linearGradient><linearGradient id="coolGrad" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#C6B2FF"/><stop offset="1" stop-color="#7468EC"/></linearGradient></defs>
+  <g>
+    <rect x="5.2" y="6.4" width="14.7" height="23.2" rx="7.35" transform="rotate(-19 12.55 18)" fill="url(#warmGrad)" opacity=".95"/>
+    <rect x="16.2" y="6.4" width="14.7" height="23.2" rx="7.35" transform="rotate(19 23.55 18)" fill="url(#coolGrad)" opacity=".82"/>
+  </g>
+</svg>
