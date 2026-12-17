@@ -14,7 +14,7 @@
 
 ## 自动化
 
-- `npm test`：**36 tests, 36 pass, 0 fail, exit 0**（2026-12-17 最终重跑）。
+- `npm test`：**37 tests, 37 pass, 0 fail, exit 0**（2026-12-17 图标更新后重跑）。
 - 覆盖：三档提示/长度/安全护栏；状态默认、隔离、持久化、损坏恢复、未知版本备份、不可读文件保护、双进程并发、默认等价项压缩、路径稳定；Host 注入/关闭、scope、路由方法/Content-Type/body 上限、Origin/Host/loopback/scheme/Sec-Fetch-Site、错误收敛、写失败回滚；Client 模块、locale、slot 注册、同源 fetch、失败拒绝；清单、导出、SVG、文档断言。
 - 额外：`npm pack --dry-run` 验证打包文件列表；`xmllint --noout icon.svg` 通过；`node --check` 所有 JS 通过；`git diff --check` 干净。
 
@@ -39,3 +39,9 @@
 - 固定提示集 + LLM 裁判不是全场景保证；裁判会出错、结论有分歧，硬问题需回看原文确认。低推理与高推理 GPT 都被保留，不挑选有利分数。
 - 未测试其他模型、其他 profile、Windows、DSH 0.3.x 其他版本；未把 gentle/expressive 做真实模型行为验收。
 - 英文界面、亮色主题、键盘操作仅做了代码检查（看门狗审查还做了只读 DOM 探测）；未人工完成全部主题的视觉审计。
+
+## 图标更新（2026-12-17 晚）
+
+- 按用户选择把太阳字形换成 2A「色谱短条」：三根错落圆头条，珊瑚 `#FF6F70`、杏 `#FFAD76`、紫藤 `#B696FF`。开启实心彩色条，关闭同形状单色空心条；`aria-checked`、`aria-label`、`aria-busy` 语义不变。
+- `icon.svg` 同步换成 36×36 的三色色谱短条，三根条形用同色渐变；文案（README、中英 locale）去掉“太阳”称呼，改为“色谱短条”。
+- 新增测试断言配色、三个 `<rect>` 与旧太阳文案/旧橙色值移除。

@@ -81,21 +81,24 @@ window.__ModuleLoader__.load({
       return payload
     }
 
-    function SunGlyph(props) {
+    const SPECTRUM_BARS = [
+      { x: 5.9, y: 11, width: 2.9, height: 7, rx: 1.45, color: '#FF6F70' },
+      { x: 10.55, y: 5.8, width: 2.9, height: 12.6, rx: 1.45, color: '#FFAD76' },
+      { x: 15.2, y: 9.3, width: 2.9, height: 9.3, rx: 1.45, color: '#B696FF' },
+    ]
+
+    function SpectrumGlyph(props) {
       const active = props.active === true
-      const rays = [
-        [12, 3.2, 12, 5.1], [12, 18.9, 12, 20.8], [3.2, 12, 5.1, 12], [18.9, 12, 20.8, 12],
-        [5.8, 5.8, 7.1, 7.1], [16.9, 16.9, 18.2, 18.2], [18.2, 5.8, 16.9, 7.1], [7.1, 16.9, 5.8, 18.2],
-      ]
       return h('svg', {
-        viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor',
-        strokeWidth: active ? 1.9 : 1.6, strokeLinecap: 'round', strokeLinejoin: 'round',
+        viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none',
         'aria-hidden': 'true', focusable: 'false', style: { display: 'block', overflow: 'visible' },
       },
-      h('circle', active
-        ? { cx: 12, cy: 12, r: 3.5, fill: 'currentColor', stroke: 'none' }
-        : { cx: 12, cy: 12, r: 4.1, fill: 'none', stroke: 'currentColor' }),
-      ...rays.map((r, index) => h('line', { key: index, x1: r[0], y1: r[1], x2: r[2], y2: r[3] })))
+      ...SPECTRUM_BARS.map((bar, index) => h('rect', {
+        key: index, x: bar.x, y: bar.y, width: bar.width, height: bar.height, rx: bar.rx,
+        fill: active ? bar.color : 'none',
+        stroke: active ? 'none' : 'currentColor',
+        strokeWidth: active ? 0 : 1.3,
+      })))
     }
 
     function makeSwitch(t, fetchImpl) {
@@ -217,7 +220,7 @@ window.__ModuleLoader__.load({
             appearance: 'none',
             lineHeight: '0',
           },
-        }, h(SunGlyph, { active }),
+        }, h(SpectrumGlyph, { active }),
         h('span', {
           role: 'status',
           'aria-live': 'polite',

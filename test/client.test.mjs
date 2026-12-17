@@ -109,3 +109,16 @@ test('client source stays self-contained and theme-token based', () => {
   assert.match(CLIENT_SOURCE, /aria-checked/)
   assert.match(CLIENT_SOURCE, /navigator\.language|locale\.bind/)
 })
+
+test('switch uses the chosen 2A spectrum-bars glyph instead of a sun', () => {
+  assert.match(CLIENT_SOURCE, /SpectrumGlyph/)
+  for (const color of ['#FF6F70', '#FFAD76', '#B696FF']) {
+    assert.ok(CLIENT_SOURCE.includes(color), `missing 2A spectrum colour ${color}`)
+  }
+  assert.doesNotMatch(CLIENT_SOURCE, /SunGlyph|太阳/)
+  for (const file of ['../README.md', '../locale/zh.json', '../locale/en.json']) {
+    const text = fs.readFileSync(new URL(file, import.meta.url), 'utf8')
+    assert.doesNotMatch(text, /太阳|sun icon/i, `${file} still describes a sun icon`)
+    assert.match(text, /色谱短条|spectrum/i, `${file} should describe the spectrum-bars icon`)
+  }
+})

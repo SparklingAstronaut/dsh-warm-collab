@@ -61,6 +61,9 @@ test('icon is an original self-contained SVG sized for the plugin manager', () =
   const ids = [...svg.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])
   assert.equal(new Set(ids).size, ids.length)
   assert.ok(svg.includes('linearGradient'))
+  for (const color of ['#FF6F70', '#FFAD76', '#B696FF']) assert.ok(svg.includes(color), `icon should use 2A colour ${color}`)
+  assert.equal((svg.match(/<rect\b/g) || []).length, 3, 'icon should be the three spectrum bars')
+  assert.doesNotMatch(svg, /#C2410C|#D97706|warmCollabStroke/)
 })
 
 test('documentation exists and makes only bounded, honest claims', () => {

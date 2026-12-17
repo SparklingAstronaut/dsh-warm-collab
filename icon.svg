@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
-  <defs>
-    <linearGradient id="warmCollabStroke" x1="7" y1="29" x2="29" y2="7" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#C2410C"/>
-      <stop offset="1" stop-color="#D97706"/>
-    </linearGradient>
-  </defs>
-  <path d="M8.5 11.2C8.5 8.7 10.5 6.8 13 6.8h10c2.5 0 4.5 2 4.5 4.4v8.2c0 2.4-2 4.4-4.5 4.4h-5.2L12 28.2v-4.5c-2.1-.3-3.5-1.9-3.5-4.1v-8.4Z" stroke="url(#warmCollabStroke)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M18.1 11.2c.3 2 1.7 3.3 3.8 3.7-2.1.4-3.5 1.7-3.8 3.7-.3-2-1.7-3.3-3.8-3.7 2.1-.4 3.5-1.7 3.8-3.7Z" fill="url(#warmCollabStroke)"/>
-  <circle cx="14.1" cy="20.8" r="1.15" fill="url(#warmCollabStroke)"/>
-  <circle cx="22.2" cy="20.8" r="1.15" fill="url(#warmCollabStroke)"/>
+  <defs><linearGradient id="bar1" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#FF6F70"/><stop offset="1" stop-color="#FF6F70" stop-opacity=".72"/></linearGradient><linearGradient id="bar2" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#FFAD76"/><stop offset="1" stop-color="#FFAD76" stop-opacity=".72"/></linearGradient><linearGradient id="bar3" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#B696FF"/><stop offset="1" stop-color="#B696FF" stop-opacity=".72"/></linearGradient></defs>
+  <g transform="rotate(-9 18 18)">
+    <rect x="6.1" y="10.2" width="6.4" height="17.8" rx="3.2" fill="url(#bar1)"/>
+    <rect x="15" y="5.2" width="6.8" height="25.6" rx="3.4" fill="url(#bar2)"/>
+    <rect x="23.9" y="12.1" width="6.3" height="13.6" rx="3.15" fill="url(#bar3)"/>
+  </g>
 </svg>
