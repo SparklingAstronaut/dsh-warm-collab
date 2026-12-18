@@ -27,8 +27,12 @@ const fsImpl = {
     if (target === lockPath && !unlinkHooked) {
       unlinkHooked = true
       touch('arrived-' + name)
-      waitFile(path.join(dir, 'arrived-' + (name === 'A' ? 'B' : 'A')), 500)
-      if (name === 'B') {
+      const metOther = waitFile(path.join(dir, 'arrived-' + (name === 'A' ? 'B' : 'A')), 500)
+      if (name === 'B' && metOther) {
+        // Only the actual two-contender interleaving needs to wait for the
+        // other writer to recreate the lock. If B holds the reclaim claim
+        // alone, waiting here would block longer than the 2 s lock timeout
+        // and make this test flaky on B-first scheduling.
         const until = Date.now() + 2000
         for (;;) {
           let content = ''
