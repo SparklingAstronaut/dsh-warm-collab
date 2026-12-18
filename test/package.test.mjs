@@ -12,7 +12,7 @@ test('manifest is a private, dependency-free DSH bundle with client half', () =>
   assert.equal(pkg.name, 'dsh-warm-collab')
   assert.equal(pkg.private, true)
   assert.equal(pkg.type, 'module')
-  assert.match(pkg.version, /^0\.1\.0$/)
+  assert.match(pkg.version, /^0\.1\.1$/)
   assert.equal(pkg.dependencies, undefined)
   assert.equal(pkg.exports['.'], './index.js')
   assert.equal(pkg.exports['./client'], './client.js')
