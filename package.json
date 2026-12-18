@@ -1,6 +1,6 @@
 {
   "name": "dsh-warm-collab",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Warm, clear, lively collaboration style for DeepSeek-V4.1-Flash-1214 in DeepSeek Harness.",
   "type": "module",
