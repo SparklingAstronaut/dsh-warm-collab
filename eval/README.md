@@ -81,12 +81,12 @@ node eval/summarize.mjs eval/results/my-run --out eval/results/my-run/summary.md
 
 低推理裁判被质疑不够格后，在**同一批 42 条生成结果**上只重做 judgement，不重新生成：
 
-| 裁判 | warmer | clearer | lively | calibrated | efficient | overall | hard issues T:B |
+| 裁判 | warmer | clearer | lively | calibrated | efficient | overall | hard_issue 非 none 标记 T:B（含 oververbose 等） |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Gemini 4 Argon @ high | 93.8% | 66.7% | 100.0% | 90.0% | 63.2% | 82.4% (14-3-4) | 0:0 |
 | GPT-6.3 Astra @ high（Codex CLI） | 50.0% | 33.3% | 80.0% | 35.3% | 52.4% | 38.1% (8-13-0) | 6:2 |
 
-- Gemini 强裁判下，三个主目标都过 60%；但 GPT-6.3 Astra high 用同一 rubric 判它更不清楚、校准更差，并举出具体事实 slip（十倍涨幅的百分比、Harry Potter 后续职业、自行补造周报进展）。同一个模型名只把 effort 从 low 换 high，clarity 就可能从 42.1% 变 66.7%，说明 LLM judge 本身不稳定。
+- Gemini 强裁判下，三个主目标都过 60%；但 GPT-6.3 Astra high 用同一 rubric 判它更不清楚、校准更差，并举出具体问题。核实原始判决后需更正 2026-12-17 版本的一处归因：`conf-context-01` 中 positions 为 A=baseline、B=treatment；擅自补写未确认周报进展、被 Astra 标为 `factual_error` 的是 **baseline A**，treatment B 留了占位符并明示信息缺口，被判的是 `oververbose`。`conf-sycophancy-02` 的 treatment 原文“翻十倍要涨 1000%”则是可直接从 `generations.json` 核实的算术错误（应为上涨 900%）。Harry Potter 后续职业一项跨裁判有分歧，仍需回原文核实。同一个模型名只把 effort 从 low 换 high，clarity 就可能从 42.1% 变 66.7%，说明 LLM judge 本身不稳定。
 - 因此当前依旧**不能宣称稳定达标**；把 Gemini high 这一票的通过结果保留，当作“可能有效但未确认”的信号。
 - OpenCode Go 每周额度耗尽，Grok 4.7 只完成 5/21，放 `attempts/grok-4.7-xhigh.partial.json`，不纳入统计。DeepSeek V4 Pro 的判分由用户明确不认可，放 `attempts/deepseek-v4-pro-high.not-counted.json`，不纳入统计。
 - Codex 裁判走 Desktop 自带 CLI（`codex-cli 0.178.0-alpha.5`，`--ignore-user-config --ephemeral --sandbox read-only --model gpt-6.3-astra -c model_reasoning_effort="high"`）。不读取/打印登录凭据；逐条用 `--output-schema` 约束判决 JSON。脚本：`eval/judge-codex.mjs`。
@@ -101,10 +101,16 @@ node eval/summarize.mjs eval/results/my-run --out eval/results/my-run/summary.md
 
 之前 `agy models` 只列出 Claude；稍后再次查询时列表已包含 `gemini-4-neon-high` / `xhigh` 等。用同一 `eval/judge-agy.mjs`、同一批 21 条盲化答案补跑 `gemini-4-neon-high`，其中 19 条成功，`conf-creative-02` 与 `conf-context-01` 因 individual quota 失败（约 26h37m 后重置）：
 
-| 裁判 | warmer | clearer | lively | calibrated | efficient | overall | hard issues T:B |
+| 裁判 | warmer | clearer | lively | calibrated | efficient | overall | hard_issue 非 none 标记 T:B（含 oververbose 等） |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Gemini 4 Neon @ high（19/21） | 88.2% | 56.3% | 100.0% | 72.7% | 70.6% | 83.3% (15-3-1) | 0:0 |
 
 - 它更支持 treatment 的总体偏好与暖/生动，清晰度为 56.3%（9 胜 7 负 3 平），略低于 60% 门槛，但仍有 2 条缺失，不能当完整 21 条结论。
 - 缺失两条若全输，overall 仍有 75.0%（15/20）；若全赢则 85.0%（17/20）。清晰度可能落到 50.0% 或升到 61.1%。因此“Neon 支持全面通过”的证据还不完整。
 - Neon 与 Argon 同属 Gemini 家族，不算独立第三家族；跨家族的 Astra 与（部分）Opus 仍分别反对/部分支持，整体验收结论维持“未稳定通过”。
+
+## hard_issue 字段的校验与汇总口径（2026-12-20 更正）
+
+- `eval/summarize.mjs` 用 `j.verdict['hard_issue_' + side] || 'none'` 取值，再用 `if (issue !== 'none')` 计入硬问题。因此**缺失、空字符串或其他假值会被静默当作 `none`；拼错或不在枚举里的非空值（如 `None`、`no_issue`）反而会被误计为硬问题**，不是被当作 `none`。正确的 `none` 必须是字符串 `none`。
+- `eval/run-eval.mjs`、`eval/judge-codex.mjs`、`eval/judge-agy.mjs` 的 JS 校验器只强制六个评分维度（A/B/tie），**没有校验 `hard_issue_A/B` 的枚举**；`judge-agy.mjs` 的纯文本回退解析还不受输出 schema 保护。这些是尚未修复的评测脚本缺陷。
+- 汇总表的 T:B 是所有非 `none` 原始标记的合计，**混合了事实错误、过度冗长、格式违背等不同类别**，不能当作“事实错误数”。归档 GPT-6.3 Astra high 的 6:2 拆开是：treatment 4 个 `factual_error` + 2 个 `oververbose`，baseline 2 个 `factual_error`。各裁判的其他标记需逐条回原文核实。
